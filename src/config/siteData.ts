@@ -7,6 +7,7 @@ export const siteData = {
     { label: 'Modules', href: '/#modules' },
     { label: 'Library', href: '/library/' },
     { label: 'Blog', href: '/blog/' },
+    { label: 'Skills', href: '/skills/' },
     { label: 'Changelog', href: '/changelog/' },
     { label: 'GitHub', href: 'https://github.com/cc4-marketing/cc4.marketing', external: true },
   ],

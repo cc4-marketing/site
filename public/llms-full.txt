@@ -24,6 +24,22 @@ The CC4.Marketing blog publishes practical guides on AI-powered marketing with C
 - [Offline Notes: Keep the Reason You Saved It](https://cc4.marketing/blog/offline-notes-keep-the-reason/) (A free Chrome extension for saving articles, highlighting passages, and writing why they matter. Offline, no account, Markdown out. The v1.4.1 tester is open)
 - [GitHub Pull Requests for Marketers: A 10-Minute Guide](https://cc4.marketing/blog/github-pull-requests-for-marketers/) (Your AI wrote the change. Now it sits on a branch nobody sees. The 4-step pull request workflow for marketers, with copy-paste replies for every review)
 
+## Skills
+Curated Claude agent skills (SKILL.md bundles) from the CC4 Marketing team. Each skill page renders the SKILL.md inline and offers the GitHub source, a downloadable `.skill` file, and install instructions.
+- Skills index: https://cc4.marketing/skills/
+
+### Skill: Naming Skill
+Path: https://cc4.marketing/skills/naming/
+Description: Turn an abstract naming brief into scored, narrative-backed name candidates — for brands, products, features, campaigns, and codenames.
+Install: Download the .skill file (or clone the repo), place it in ~/.claude/skills/, restart Claude Code.
+What it does: Builds a naming brief, generates name clusters, scores candidates on memorability and distinctiveness, and presents a narrated shortlist. Does not perform trademark screening.
+
+### Skill: Brand Voice Skill
+Path: https://cc4.marketing/skills/brand-voice/
+Description: Review and rewrite copy against a defined brand voice, tone, and language standard.
+Install: Download the .skill file (or clone the repo), place it in ~/.claude/skills/, restart Claude Code.
+What it does: Loads a brand voice guide, scores drafts against it, flags off-brand phrasing, and proposes on-brand rewrites with reasoning.
+
 ## Module 0: Getting Started (4 lessons, ~30 minutes)
 
 ### Lesson 0.0 — Introduction (10 min)

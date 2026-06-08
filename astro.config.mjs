@@ -111,6 +111,15 @@ for (const { slug, lastmod } of blogSitemapData) {
   if (lastmod) lastmodByUrl.set(`/blog/${slug}/`, isoDay(lastmod));
 }
 
+// Known skill URLs (SSR from the `skills` content collection). SSR routes are
+// invisible to the sitemap plugin, so each must be listed here. Keep in sync
+// with src/content/skills/*.md (one entry per non-draft skill + the index).
+const skillPages = [
+  '/skills/',
+  '/skills/naming/',
+  '/skills/brand-voice/',
+].map((p) => `${SITE_URL}${p}`);
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://cc4.marketing',
@@ -132,7 +141,7 @@ export default defineConfig({
     react(),
     mdx(),
     sitemap({
-      customPages: [...modulePages, modulesHub, ...authorPages, ...blogPages, ...libraryPages],
+      customPages: [...modulePages, modulesHub, ...authorPages, ...blogPages, ...libraryPages, ...skillPages],
       // Exclude dev-only routes from the sitemap. These are gated behind
       // import.meta.env.DEV (404 in production) and Disallowed in robots.txt;
       // including them in the sitemap sends a contradictory signal to crawlers.
@@ -140,7 +149,9 @@ export default defineConfig({
         !page.includes('/og-preview') &&
         !page.includes('/og/preview') &&
         !page.includes('/og/debug') &&
-        !page.includes('/library/download/'),
+        !page.includes('/library/download/') &&
+        // Binary download endpoints are not pages; keep them out of the sitemap.
+        !page.includes('/download.skill'),
       // Honest <lastmod> only where a real content date exists (library
       // frontmatter, blog D1 dates); date-less URLs get none. First matching
       // rule sets priority/changefreq.
@@ -160,6 +171,7 @@ export default defineConfig({
           // Marketing Library: entry pages 0.7, hub + category pages 0.8
           { match: /\/library\/[^/]+\/[^/]+/, priority: 0.7, changefreq: 'monthly' },
           { match: /\/library\//, priority: 0.8, changefreq: 'monthly' },
+          { match: /\/skills\//, priority: 0.8, changefreq: 'weekly' },
           { match: /^/, priority: 0.7, changefreq: 'weekly' },
         ],
       }),

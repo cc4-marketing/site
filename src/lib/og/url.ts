@@ -40,7 +40,8 @@ export type OgPageKey =
   | 'authors'
   | 'modules'
   | 'download'
-  | 'brand-guide';
+  | 'brand-guide'
+  | 'skills';
 
 const STATIC_FALLBACK_BLOG = '/og-blog.png';
 const STATIC_FALLBACK_DEFAULT = '/og-image.png';
