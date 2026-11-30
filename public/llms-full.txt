@@ -1,6 +1,6 @@
 # CC4.Marketing — Full Course Reference
 
-> This is the extended version of llms.txt with complete lesson details. Course summary: 4 modules, 20 lessons. For a concise overview, see: https://cc4.marketing/llms.txt
+> This is the extended version of llms.txt with complete lesson details. Course summary: 5 modules, 23 lessons. For a concise overview, see: https://cc4.marketing/llms.txt
 
 ## Blog
 The CC4.Marketing blog publishes practical guides on AI-powered marketing with Claude Code.
@@ -224,6 +224,23 @@ Objectives:
 - Explain why this is a CLI + slash command, not a SaaS dashboard
 
 Companion CLI: https://github.com/blacklogos/sigil (MIT, open-source)
+
+---
+
+## Module 4: Growth Foundations (3 lessons, ~150 minutes)
+All three lessons follow one fictional bookkeeping firm, Fernhill. Lessons, prompts, practice data, and sample outputs are free. An optional done-for-you file pack per lesson is sold separately.
+
+### Lesson 4.1: Find Your ICP in Your Own Client Data (45 min)
+Path: /modules/4/icp-from-client-data/
+Description: Use Claude Code to find your best client type in the data you already have, write it down as icp.md, and score every new lead against it with one slash command you build yourself.
+
+### Lesson 4.2: Turn One Revenue Goal Into a Weekly Plan (50 min)
+Path: /modules/4/revenue-goal-to-weekly-plan/
+Description: Work a revenue goal backwards from your own lead data, pick the two channels that can reach it in the hours you have, and run a 15-minute Friday review with a /weekly-review command.
+
+### Lesson 4.3: Fix the Page Your Best Clients Land On (55 min)
+Path: /modules/4/fix-the-page-they-land-on/
+Description: Audit your homepage against icp.md, rewrite it in your clients' own words, build it as a one-file page, and review it as your ideal client would, before anyone sees it.
 
 ---
 

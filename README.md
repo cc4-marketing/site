@@ -24,7 +24,7 @@ src/
 ├── pages/              # Routes (index, changelog, download, modules)
 ├── layouts/            # BaseLayout, LessonLayout
 ├── components/         # Header, Footer, Hero, WhatsNew, ModuleUpdatesBanner, etc.
-├── content/modules/    # 19 MDX lesson files across 4 modules
+├── content/modules/    # 23 MDX lesson files across 5 modules
 ├── config/             # siteData.ts (centralized site config)
 └── styles/             # global.css (design system)
 changelog-worker/       # Cloudflare Worker for changelog API

@@ -27,7 +27,7 @@ export function buildCc4LlmsTxt(input: { posts: LlmsPost[]; lessons: LlmsLesson[
   return buildLlmsTxt({
     title: 'CC4.Marketing — Claude Code for Marketers',
     summary:
-      'A free, interactive course teaching marketers how to use Claude Code to work 10x faster. 4 modules, 20 lessons, taught entirely inside Claude Code itself.',
+      'A free, interactive course teaching marketers how to use Claude Code to work 10x faster. 5 modules, 23 lessons, taught entirely inside Claude Code itself.',
     sections: [
       { title: 'About', body: ABOUT },
       { title: 'Site Structure', body: SITE_STRUCTURE },
@@ -64,7 +64,8 @@ const BLOG = `The blog publishes practical guides, tutorials, and insights on AI
 const COURSE_MODULES = `- Module 0: Getting Started (4 lessons, 30 min) — Installation, setup, first task
 - Module 1: Core Concepts (7 lessons, 3-4 hours) — Agents, sub-agents, project memory, marketing workflows
 - Module 2: Advanced Applications (7 lessons, 4-5 hours) — Campaign briefs, content strategy, copy, analytics, SEO, service packaging
-- Module 3: Capstone (2 lessons, 135 min) — Lesson 3.1: Send Merge Campaigns at Scale, Safely — bulk, structured personalization with a full safe-send protocol, using a free Resend account and an open starter kit (https://github.com/blacklogos/campaign-merge-kit). Lesson 3.2: Ship a Real Follow-Up with sigil, an open-source CLI inside Claude Code (https://github.com/blacklogos/sigil) — real send pipeline on Cloudflare Workers, custom \`/email-rewrite\` slash command, per-recipient handcrafted sentences for VIP-size sends.`;
+- Module 3: Capstone (2 lessons, 135 min) — Lesson 3.1: Send Merge Campaigns at Scale, Safely — bulk, structured personalization with a full safe-send protocol, using a free Resend account and an open starter kit (https://github.com/blacklogos/campaign-merge-kit). Lesson 3.2: Ship a Real Follow-Up with sigil, an open-source CLI inside Claude Code (https://github.com/blacklogos/sigil) — real send pipeline on Cloudflare Workers, custom \`/email-rewrite\` slash command, per-recipient handcrafted sentences for VIP-size sends.
+- Module 4: Growth Foundations (3 lessons, 150 min): one fictional bookkeeping firm, Fernhill. Lesson 4.1: find your ICP in your own client data. Lesson 4.2: turn one revenue goal into a weekly plan with a /weekly-review command. Lesson 4.3: fix the page your best clients land on. Lessons are free; optional done-for-you file packs are sold separately.`;
 
 const LIBRARY = `The Marketing Library is a curated directory of free Claude Code prompts, slash commands, subagents, and MCP lists for marketers. Every entry is a real, copyable artifact organized into 9 categories.
 

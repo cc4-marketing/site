@@ -78,10 +78,18 @@ export const siteData = {
       {
         number: 3,
         title: 'Capstone',
-        description: 'Ship a real personalized follow-up campaign end-to-end with sigil, an open-source CLI inside Claude Code.',
-        lessonCount: '1 Lesson • 75 minutes',
-        lessons: ['Ship a Real Follow-Up with sigil'],
-        href: '/modules/3/ship-with-sigil/'
+        description: 'Send real campaigns safely: a merge send with a safe-send protocol, then a handcrafted follow-up with sigil.',
+        lessonCount: '2 Lessons • 135 minutes',
+        lessons: ['Send Merge Campaigns at Scale, Safely', 'Ship a Real Follow-Up with sigil'],
+        href: '/modules/3/merge-campaigns-safely/'
+      },
+      {
+        number: 4,
+        title: 'Growth Foundations',
+        description: 'Run your own business on your own data: find your best clients, plan the month, fix the page they land on.',
+        lessonCount: '3 Lessons • 150 minutes',
+        lessons: ['Find Your ICP in Your Own Client Data', 'Turn One Revenue Goal Into a Weekly Plan', 'Fix the Page Your Best Clients Land On'],
+        href: '/modules/4/icp-from-client-data/'
       },
     ],
     stats: [

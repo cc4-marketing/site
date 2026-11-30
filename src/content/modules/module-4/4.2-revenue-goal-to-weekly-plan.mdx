@@ -1,0 +1,315 @@
+---
+title: "Turn One Revenue Goal Into a Weekly Plan"
+module: 4
+lesson: 2
+description: "Work a revenue goal backwards from your own lead data, pick the two channels that can reach it in the hours you have, and run a 15-minute Friday review with one slash command."
+duration: "50 min"
+objectives:
+  - Work a revenue goal backwards into weekly numbers, computed from your own lead log
+  - Pick channels by what they actually produced, not by what feels busy
+  - "Make the calls only the owner can make: the cap, the channels, what to stop"
+  - Save a 13-week plan.md with a weekly scoreboard and hour limits
+  - Build /weekly-review and use it on a real week
+order: 22
+publishedAt: "2026-11-29"
+---
+
+import LessonOutcome from '../../../components/lesson/LessonOutcome.astro';
+import LessonStageRail from '../../../components/lesson/LessonStageRail.astro';
+import CaseFile from '../../../components/lesson/CaseFile.astro';
+import RunStep from '../../../components/lesson/RunStep.astro';
+import OutputPreview from '../../../components/lesson/OutputPreview.astro';
+import ArtifactTree from '../../../components/lesson/ArtifactTree.astro';
+import ShipChecklist from '../../../components/lesson/ShipChecklist.astro';
+import PackCta from '../../../components/lesson/PackCta.astro';
+
+"Grow revenue" is not a plan. Neither is a list of 20 marketing ideas. A plan says how many clients you need, where they come from, who does what each week, and what you will look at on Friday to know if it is working. Your lead log already holds most of those answers. This lesson gets Claude Code to do the math, then turns your decisions into a file you run every week.
+
+<LessonOutcome
+  time="50 min"
+  files={[
+    { name: 'plan.md', what: '13 weeks: the goal math, a weekly scoreboard, tasks with owners and hours' },
+    { name: '.claude/commands/weekly-review.md', what: 'A slash command that checks a week against the plan in one minute' },
+    { name: 'weekly logs', what: 'A short note per week, so the review has facts to read' },
+  ]}
+  needs={['Lesson 4.1 done (you need icp.md)', 'A lead log: where each lead came from and how far it got', 'An honest count of the hours you can spend each week']}
+/>
+
+<LessonStageRail />
+
+<h2 id="case">Case: $6,000 more a month, with 7 hours a week</h2>
+
+<CaseFile
+  company="Fernhill Bookkeeping"
+  tagline="Same firm as lesson 4.1. Now they know who to chase."
+  stats={[
+    { label: 'Goal', value: '+$6k MRR' },
+    { label: 'Deadline', value: '13 weeks' },
+    { label: 'Growth hours', value: '7 / week' },
+    { label: 'New clients', value: 'max 2 / mo' },
+  ]}
+>
+
+After lesson 4.1, Fernhill knows its best clients are e-commerce brands. The owner, Maya, wants $6,000 more in monthly revenue from them by the end of March. She has 4 hours a week, her senior bookkeeper Dev has 3, and the team can onboard at most 2 new clients a month. We have every lead since they started tracking in December 2022 (159 rows; each won lead carries the client ID from lesson 4.1) and a page of notes on time, money, and channels. Fernhill is invented, so practice freely.
+
+</CaseFile>
+
+Work in the same `fernhill` folder as lesson 4.1, so `icp.md`, `CLAUDE.md` and `/icp-score` are already there. Add the three practice files below. Skipped 4.1? Save [our icp.md](/lessons/4-1-icp/fernhill-icp-example.md) into the folder as `icp.md`.
+
+<ArtifactTree
+  root="fernhill"
+  items={[
+    { path: 'fernhill-leads.csv', what: '159 leads since Dec 2022: segment, source, how far each got, quoted fee, client ID if won', href: '/lessons/4-2-plan/fernhill-leads.csv' },
+    { path: 'fernhill-capacity.md', what: 'The goal, hours, budget, onboarding limit, what we know per channel', href: '/lessons/4-2-plan/fernhill-capacity.md' },
+    { path: 'logs/week-01.md', what: 'What actually happened in week 1 (for the Ship step). Save the download under this name', href: '/lessons/4-2-plan/fernhill-week-01-log.md' },
+    { path: 'icp.md', what: 'Already here from lesson 4.1', href: '/lessons/4-1-icp/fernhill-icp-example.md' },
+  ]}
+/>
+
+**Using your own data?** Export your leads with at least: where each one came from, the furthest stage it reached (inquiry, call, proposal, won), and the fee you quoted. A CRM export works, so does a spreadsheet you kept by hand. Then write a capacity note like ours in ten minutes. Be honest about the hours: a plan built on hours you do not have fails in week 2.
+
+<h2 id="run">Run: work it backwards, then decide</h2>
+
+```bash
+cd fernhill
+mkdir -p logs
+# add the practice files (the week 1 log goes in logs/week-01.md), then:
+claude
+```
+
+<RunStep n={1} title="Work the goal backwards" time="10 min">
+
+Lesson [2.4](/modules/2/analytics/) asked Claude where to put more spend in a campaign. This step asks the same kind of question of your whole business, starting from the money and walking back to weekly numbers. Ask for code, and ask Claude to tell you what does not add up. That last line is where the useful surprises come from.
+
+```text
+Read fernhill-capacity.md, fernhill-leads.csv and icp.md.
+
+Work our revenue goal backwards. Compute everything with code, do not estimate:
+1. How many new e-commerce clients we need, using the average quoted fee of won e-commerce leads.
+2. For e-commerce leads only: conversion from inquiry to call to won, by source.
+3. For each source: how many e-commerce inquiries per week we would need over 13 weeks
+   if that source had to hit the goal alone.
+4. Check the goal against our onboarding limit.
+
+Show one table, then the math in 5 short lines, then anything in the goal that does
+not add up. Under 250 words.
+```
+
+<OutputPreview label="Claude Code, run on the sample files">
+
+| Source | E-com inquiries | Reached call | Won | Inquiry to won | Needed per week (alone) | Past rate per week |
+|---|---|---|---|---|---|---|
+| Referral | 21 | 16 | 9 | 42.9% | 1.26 | 0.10 |
+| Partner | 4 | 3 | 2 | 50.0% | 1.08 | 0.02 |
+| Search | 18 | 4 | 0 | 0% | can't | 0.09 |
+| LinkedIn | 12 | 4 | 0 | 0% | can't | 0.06 |
+| Ads | 5 | 1 | 0 | 0% | can't | 0.02 |
+
+1. The 11 won e-commerce leads average **$962** a month, so $6,000 needs **7 clients**.
+2. The cap of 2 a month allows **6 clients by March 31, worth $5,771**: **$229 short**.
+
+**What doesn't add up:** referrals alone would need 12 times their past volume, and partners 56 times. The partner rate rests on 4 leads. And 7 onboardings take 84 team hours, about 12 times the 7 growth hours a week.
+
+</OutputPreview>
+
+Two things to take from this. First, the goal is broken before any marketing starts: the team cannot onboard 7 clients in 13 weeks, and the two channels that work have never been asked to produce anything. You want to find that out now, not in March.
+
+Second, read every flag before you act on it. The last one is wrong: onboarding is delivery work, and the capacity note keeps it apart from the 7 growth hours. Claude is right far more often than not, and it still slips. A slip you catch costs a minute. One you paste into plan.md costs a quarter.
+
+</RunStep>
+
+<RunStep n={2} title="Pick channels that fit the hours" time="10 min">
+
+The table says referral and partner work, and search, ads, and LinkedIn have never won an e-commerce client. Now ask for channels that fit 7 hours, matched to who is good at what.
+
+```text
+Read fernhill-capacity.md, fernhill-leads.csv and icp.md.
+
+We have 7 hours a week (Maya 4, Dev 3) and $400 a month. Propose the 2 or 3 channels
+most likely to bring the e-commerce clients we need.
+For each channel give: the weekly actions, who does them (match each person's strengths
+in fernhill-capacity.md), hours per week, and one leading number we can count every week.
+Then list what we should stop doing, each with the number from the CSV that justifies it.
+Total hours must fit in 7 a week. Under 300 words.
+```
+
+<OutputPreview label="Claude Code, run on the sample files">
+
+**1. Client referral ask** (9 wins from 21 referral leads). Dev writes a personal ask to 3 e-commerce clients a week (1 h). Maya calls whoever replies and books the intro (1.5 h). *Count weekly: asks sent.*
+
+**2. Shopify partners** (2 wins from 4 leads). Maya calls Northpeak every two weeks and opens the 2 partners nobody followed up with (2 h). Dev writes a one-page "we know marketplaces and refunds" sheet for partners to forward (1 h). *Count weekly: partner conversations held.*
+
+**3. Restart warm leads that stalled.** 14 referral or partner leads stopped before winning. Dev emails 2 a week (1 h), Maya takes any call (0.5 h). *Count weekly: stalled leads contacted.*
+
+**Total:** Maya 4 h, Dev 3 h.
+
+**Stop:** e-commerce search ads ($300, 5 inquiries, 0 wins; ads overall brought 6 restaurant or construction leads). LinkedIn as an e-commerce channel (12 leads, 0 wins). Search work aimed at e-commerce (18 leads, 0 wins).
+
+</OutputPreview>
+
+Notice the third item. Nobody asked for it: Claude found 14 warm leads that stalled and turned them into a channel. Whether they are still warm is a judgment call, and that is step 3.
+
+Spot-check one number too. Ads brought 7 restaurant or construction leads, not 6 (`grep ads fernhill-leads.csv`). It changes nothing here, but it is exactly what a two-minute check catches before it ends up in a plan.
+
+</RunStep>
+
+<RunStep n={3} title="Make the owner's calls" time="5 min">
+
+No prompt here. These decide what the business does, so they are yours:
+
+1. **The goal versus the cap.** Fernhill can onboard 6 clients, the goal needs 7. Lower the goal, raise the price, or break the cap? (Fernhill: keep the goal, keep the cap, and see if new clients can pay $1,000 or more.)
+2. **Which channels.** Referral asks and partners. Dev also writes one short case study a month that both channels use. Stalled leads get restarted only if they are from the last 12 months; older ones are cold.
+3. **What stops.** E-commerce search ads and unplanned LinkedIn posts. The website stays as it is for now.
+
+Write them down. They go into the next prompt word for word.
+
+</RunStep>
+
+<RunStep n={4} title="Write plan.md" time="10 min">
+
+```text
+Using fernhill-capacity.md, fernhill-leads.csv and icp.md, write plan.md:
+our 13-week growth plan.
+
+My decisions:
+- Goal stays $6,000 MRR from e-commerce clients by 2027-03-31, and we cap onboarding
+  at 2 new clients a month.
+- Channels: referral asks and Shopify partners. Dev also writes one short case study a
+  month that both channels use. Restart stalled referral or partner leads only if they
+  are from the last 12 months; older ones are cold.
+- Stop: e-commerce search ads and unplanned LinkedIn posts. Leave the website alone for now.
+
+plan.md must have:
+1. The goal and the math behind it, with the numbers from the CSV.
+2. A weekly scoreboard: 3 or 4 leading numbers, each with a weekly target.
+3. Weeks 1 to 13: what gets done, by whom, how many hours. Group by month if it gets long.
+4. A 15-minute Friday review: what to look at, and what to change when a number is
+   behind two weeks in a row.
+
+Rules: every rate comes from the CSV. Never plan more than 4 hours a week for Maya or
+3 for Dev. If something is unknown, write "unknown" instead of guessing.
+```
+
+Our run came back with a 139-line plan and put one finding first: at 2 clients a month the goal is **$229 short**, unless new clients pay $1,000 or more. Three of the 11 past wins already did. That turns a vague worry into one pricing decision.
+
+It also used the 12-month rule on real rows: 5 stalled referral leads qualify (L-124, L-127, L-138, L-153, L-155), and every partner lead is too old. And it marked four things "unknown" instead of inventing them: how many referral asks turn into leads (Fernhill has never asked), how long a lead takes to sign, who does the onboarding hours, and whether "by March 31" means signed or billing. Unknowns in a plan are fine. Made-up numbers are what wreck it.
+
+</RunStep>
+
+<h2 id="artifact">Artifact: what you keep</h2>
+
+<ArtifactTree
+  root="fernhill"
+  items={[
+    { path: 'plan.md', what: 'Goal math, scoreboard, weeks 1 to 13, Friday review rules', isNew: true, href: '/lessons/4-2-plan/fernhill-plan-example.md' },
+    { path: '.claude/commands/weekly-review.md', what: 'Checks a week against plan.md (you build it below)', isNew: true },
+    { path: 'logs/week-01.md', what: 'One short log per week', isNew: true },
+    { path: 'icp.md', what: 'From lesson 4.1, unchanged' },
+  ]}
+/>
+
+Open `plan.md` above to read the full file from our run. The part that runs your week is the scoreboard. It counts **leading numbers**, things you control this week, instead of revenue, which shows up a month later:
+
+| # | Leading number | Owner | Weekly target |
+|---|---|---|---|
+| 1 | Asks sent (referral asks and partner touches) | Maya | 3 in January, then 2 |
+| 2 | New e-commerce leads from referral or partner | Dev logs | 1 in January, 2 in February, 1 in March |
+| 3 | Discovery calls held | Maya | 1 |
+| 4 | Proposals sent | Dev drafts, Maya sends | 1, from week 3 |
+
+Wins are tracked but kept off the board. If you only watch revenue, you find out in March that January went wrong.
+
+The plan also has Dev score every new lead against icp.md before Maya calls it, which is what `/icp-score` from lesson 4.1 is for. The files in this folder work together: icp.md decides who counts, plan.md decides how many, and next lesson's page decides what they read when they arrive.
+
+<h2 id="ship">Ship: run your first Friday review</h2>
+
+Ask Claude to write the review command:
+
+```text
+Create a slash command at .claude/commands/weekly-review.md.
+
+It takes the path of a weekly log file as its argument. It must read plan.md and that
+log, then reply with:
+1. The scoreboard: each leading number from plan.md, target vs actual, on track or behind.
+2. What slipped and why, from the log.
+3. At most 3 changes for next week, each fitting the hours in plan.md.
+4. One question for the owner if something in the log is unclear.
+
+It must never invent a number that is missing from the log: write "not logged" instead.
+Keep the command file under 40 lines.
+```
+
+As with `/icp-score`, say yes when Claude Code asks to write inside `.claude/`, and restart if the command does not show up. Then review week 1. Here is what Maya and Dev wrote down in `logs/week-01.md` ([full log](/lessons/4-2-plan/fernhill-week-01-log.md)):
+
+```text
+- Maya emailed 9 happy e-commerce clients asking for an intro. 4 replied, 2 said they will intro someone. 0 intros yet.
+- Maya called L-124 (the stalled $880 proposal). They want to talk again in two weeks. Emailed the other 4 stalled leads, no replies yet.
+- Maya emailed Northpeak Commerce. They want a short case study they can forward. Call set for Jan 12.
+- Dev built the lead tracker and wrote both templates. Case study 1 client said yes.
+- Inquiries this week: 3 total. 1 e-commerce (referral from FH-005), 2 restaurants (search).
+- Calls booked with e-commerce leads: 1.
+- Proposals sent: 0.
+- Maya was out sick Thursday and Friday.
+- Hours spent: Maya 3, Dev 4.
+```
+
+```text
+/weekly-review logs/week-01.md
+```
+
+<OutputPreview label="/weekly-review, week 1">
+
+| Leading number | Target | Actual | Status |
+|---|---|---|---|
+| 1. Asks sent | 3 | 10 (9 client emails + 1 Northpeak email) | on track |
+| 2. New e-commerce leads | 1 | 1 (referral from FH-005) | on track |
+| 3. Discovery calls held | 1 | not logged (log says booked, not held) | not logged |
+| 4. Proposals sent | 0 (starts week 3) | 0 | on track |
+
+Logged hours: Maya 3, Dev 4. **Dev went 1 h over the cap.**
+
+**Changes for next week:**
+1. Follow up the 2 clients who promised an intro, using part of Maya's ask slot, since 9 asks already went out (0.5 h).
+2. Hold the call with the FH-005 referral within 2 business days, and log calls held separately from calls booked (1 h, already planned).
+3. Dev does the case study 1 draft so Northpeak has something to forward, and stays at or under 3 h (2.5 h, already planned).
+
+**Question:** Was a discovery call held in week 1? Does the L-124 restart call count, or was the one e-commerce call only booked?
+
+</OutputPreview>
+
+Look at what the review refused to do. The log said "booked", the scoreboard counts "held", so it wrote "not logged" instead of counting it. It saw Dev go over his hours and kept every change for next week inside the cap. A review that flatters you every Friday is worse than none.
+
+
+<ShipChecklist
+  id="lesson-4-2-plan"
+  items={[
+    'The goal math in <code>plan.md</code> matches the CSV (recheck the average fee and one conversion rate)',
+    'You decided what to do about any gap between the goal and your capacity',
+    'Every week in <code>plan.md</code> fits each person\'s real hours',
+    'The scoreboard has 3 or 4 leading numbers you can count every Friday',
+    'There is a written stop list, and it includes at least one thing you used to do',
+    'Unknowns say "unknown", with the week you will first measure them',
+    '<code>/weekly-review</code> ran on one week and flagged anything not logged',
+  ]}
+/>
+
+### Common mistakes
+
+- **Planning on revenue alone.** Revenue lags by a month or more. Track the 3 or 4 actions that produce it, weekly.
+- **Planning hours you do not have.** If the owner has 4 hours, the plan has 4 hours. Claude will keep to the cap only if you state it.
+- **Skipping the stop list.** Every hour on a channel that produced 0 clients is an hour taken from one that works.
+- **Logging feelings instead of facts.** "Good week" gives the review nothing to check. Counts, names, and hours do.
+
+### Next
+
+Fernhill's referrals and partners will send founders to its website, and the website still says "bookkeeping for small businesses of all sizes." Lesson 4.3 fixes the page those visitors land on.
+
+<PackCta
+  name="Weekly Plan Kit"
+  price="$19.99"
+  points={[
+    'plan.md template with the scoreboard, hour caps, and Friday rules already laid out',
+    '/weekly-review ready to drop in, plus /month-rollup for the monthly numbers',
+    'Lead-log prompts for HubSpot, Pipedrive, and a plain spreadsheet',
+  ]}
+/>

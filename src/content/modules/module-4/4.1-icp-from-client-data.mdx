@@ -1,0 +1,308 @@
+---
+title: "Find Your ICP in Your Own Client Data"
+module: 4
+lesson: 1
+description: "Use Claude Code to find your best client type in the data you already have, write it down as icp.md, and score every new lead against it with one slash command."
+duration: "45 min"
+objectives:
+  - Profile your client list by segment with numbers Claude computes, not guesses
+  - Pull your best clients' own words out of call notes
+  - Make three decisions a human has to make before anything gets written
+  - Save the result as icp.md, a file every other agent in your project can read
+  - Build your own /icp-score command and use it on real leads
+order: 21
+publishedAt: "2026-11-29"
+---
+
+import LessonOutcome from '../../../components/lesson/LessonOutcome.astro';
+import LessonStageRail from '../../../components/lesson/LessonStageRail.astro';
+import CaseFile from '../../../components/lesson/CaseFile.astro';
+import RunStep from '../../../components/lesson/RunStep.astro';
+import OutputPreview from '../../../components/lesson/OutputPreview.astro';
+import ArtifactTree from '../../../components/lesson/ArtifactTree.astro';
+import ShipChecklist from '../../../components/lesson/ShipChecklist.astro';
+import PackCta from '../../../components/lesson/PackCta.astro';
+
+Most small businesses describe their ideal client from memory: "founders, growing, nice to work with." That is a wish, not a profile. Your client list already knows who pays well, who stays, and who sends you friends. This lesson gets Claude Code to read it for you.
+
+Modules 1 to 3 had you working at Markit, an agency, on campaigns for its client Planerio, with personas you wrote from a brief (lessons [1.2](/modules/1/working-with-files/) and [2.1](/modules/2/campaign-brief/)). Module 4 switches seats: you are the owner of a small business, and the profile comes from your own records instead of a guess. That is why the case changes to a new company.
+
+<LessonOutcome
+  time="45 min"
+  files={[
+    { name: 'icp.md', what: 'Your ideal client profile, with the numbers and quotes that prove it' },
+    { name: '.claude/commands/icp-score.md', what: 'A slash command that scores any new lead out of 100' },
+    { name: 'CLAUDE.md (one new line)', what: 'So every future agent writes for the right client' },
+  ]}
+  needs={['Claude Code installed (Module 0)', 'A client list export, or our sample files', 'Notes from 5+ client calls, if you have them']}
+/>
+
+<LessonStageRail />
+
+<h2 id="case">Case: the bookkeeper who said yes to everyone</h2>
+
+<CaseFile
+  company="Fernhill Bookkeeping"
+  tagline="A six-person bookkeeping firm that takes any client who calls."
+  stats={[
+    { label: 'Clients', value: '48' },
+    { label: 'Still active', value: '34' },
+    { label: 'Monthly revenue', value: '$21.6k' },
+    { label: 'Team', value: '6' },
+  ]}
+>
+
+Fernhill is busy every week and still feels broke at the end of each month. The owner wants more clients. The real question is which clients. We have their client list (48 rows, every client they ever had) and notes from seven client calls. All of Module 4 uses this one company, in one project folder. Everything about Fernhill is invented, so you can practice on it freely and then repeat the steps on your own data.
+
+</CaseFile>
+
+Download the two sample files, or use your own exports in the same shape:
+
+<ArtifactTree
+  root="fernhill"
+  items={[
+    { path: 'fernhill-clients.csv', what: '48 clients: segment, fee, hours, tenure, status, referrals, source', href: '/lessons/4-1-icp/fernhill-clients.csv' },
+    { path: 'fernhill-call-notes.md', what: 'Notes from 7 client calls, with call IDs', href: '/lessons/4-1-icp/fernhill-call-notes.md' },
+  ]}
+/>
+
+**Using your own data?** You need one row per client with at least: what kind of business they are, what they pay, roughly how much time they take, and whether they are still with you. A CRM or invoicing export is enough. Remove names and emails first: Claude does not need them to find patterns.
+
+<h2 id="run">Run: four prompts, one decision</h2>
+
+Make one project folder for all of Module 4. Lessons 4.2 and 4.3 come back to it, so the files and commands you make here are there when you need them:
+
+```bash
+mkdir fernhill && cd fernhill
+# put the two downloaded files here, then:
+claude
+```
+
+<RunStep n={1} title="Profile the clients by segment" time="10 min">
+
+Ask for numbers, and ask Claude to compute them with code. "Do not estimate" matters: without it, a model may eyeball a CSV and round in its own favor.
+
+```text
+Read fernhill-clients.csv. It is our client list.
+
+Profile the clients by segment. For each segment give me:
+- number of clients
+- effective rate: total monthly fees / total monthly hours
+- churn rate
+- average months active
+- total referrals given
+- average late documents per quarter
+- share of our active hours vs share of our active revenue
+
+Compute everything with code, do not estimate. Show one table, then three
+findings in plain language, then the segment you would call our ideal
+client and why. Keep it under 250 words.
+```
+
+<OutputPreview label="Claude Code, run on the sample files">
+
+| Segment | Clients | $/hr | Churn | Avg months | Referrals | Late docs / qtr | Active hours | Active revenue |
+|---|---|---|---|---|---|---|---|---|
+| E-commerce brand | 11 | 155 | 9% | 27.3 | 13 | 0.09 | 26.7% | 44.2% |
+| Creative agency | 9 | 99 | 44% | 24.1 | 7 | 0.56 | 16.0% | 17.0% |
+| Solo consultant | 10 | 89 | 0% | 18.5 | 2 | 1.10 | 13.3% | 12.7% |
+| Construction | 8 | 65 | 50% | 12.4 | 1 | 3.12 | 22.0% | 14.8% |
+| Restaurant | 10 | 51 | 50% | 14.6 | 3 | 3.40 | 21.9% | 11.3% |
+
+1. Restaurants and construction firms take **44% of active hours** but bring in **26% of active revenue**. Half of each segment has already churned.
+2. E-commerce brands bring in 44% of revenue on 27% of the hours, pay three times the restaurant rate, and gave 13 of the 26 referrals.
+3. Solo consultants never churn, but fees are small and they rarely refer anyone.
+
+</OutputPreview>
+
+Read the last line of Claude's answer too. In our run it pointed out how it defined churn and $/hr, and checked that the ranking holds when you count active clients only. That is the kind of note you want. If your run does not say how it computed something, ask.
+
+</RunStep>
+
+<RunStep n={2} title="Find their words, not yours" time="10 min">
+
+Numbers tell you **who**. Call notes tell you **how to talk to them**. Ask for exact quotes with sources, so nothing gets smoothed into marketing speak.
+
+```text
+Read fernhill-call-notes.md.
+
+For our best segment (E-commerce brand) pull out, using the clients' exact words:
+1. The pain, as they say it
+2. What they think they are buying
+3. What they actually value
+4. Their biggest fear before signing
+Then list what the churned clients have in common.
+
+Quote, do not paraphrase. Cite the call ID after each quote. Under 200 words.
+```
+
+<OutputPreview label="Claude Code, run on the sample files">
+
+**Pain:** "I need my numbers ready before the Monday ad meeting." (FH-call-01)
+
+**What they actually value:** "It's knowing my real margin per product every month." (FH-call-06)
+
+**Biggest fear:** "Will you understand marketplaces and refunds?" (FH-call-03). *That is the only fear quote in the file, so it rests on one call.*
+
+**Churned clients 02 and 04:** paperwork late or in batches, cared about price over insight, and the work lost money. 05 left for a different reason: they hired in-house.
+
+</OutputPreview>
+
+Notice what Claude did with point 2: no client says outright what they think they are buying, and our run said so instead of inventing a quote. Keep that rule in every prompt that touches customer words.
+
+</RunStep>
+
+<RunStep n={3} title="Decide before Claude writes" time="5 min">
+
+This step has no prompt. Three calls are yours, not the model's, because they decide who you turn away:
+
+1. **Who is ideal?** The data points to e-commerce brands. Do you agree, and how narrow? (Fernhill: 5 to 25 staff, selling on Shopify or marketplaces.)
+2. **What about the loyal but small?** Solo consultants never leave but barely pay. Keep them, stop chasing them, or raise the price?
+3. **Who do you stop taking on?** Restaurants and construction lose money at today's prices. Turn them away, or only take them at a higher price?
+
+Write your answers down. You will paste them into the next prompt.
+
+</RunStep>
+
+<RunStep n={4} title="Write icp.md" time="10 min">
+
+The six sections are the whole method: who, proof, words, no, where, score. Section 6 matters most, because it turns the profile into something you can apply to a lead in one minute.
+
+```text
+Using what you found in fernhill-clients.csv and fernhill-call-notes.md, write
+icp.md with six sections:
+1. Who they are: business type, size, tools, the trigger that makes them look now
+2. Why they are our best clients: rate, churn, tenure, referrals vs everyone else
+3. Their words: pain, what they think they buy, what they value, biggest fear
+4. Disqualifiers: who we say no to, kindly
+5. Where to find more of them
+6. Lead score: criteria and points
+
+My decisions:
+- Ideal client: E-commerce brands, 5 to 25 staff, selling on Shopify or marketplaces.
+- Solo consultants: keep the ones we have, do not market to them.
+- Restaurants and construction: stop taking new ones at current prices.
+
+Rules:
+- Every number must come from the CSV. Every quote must come from the call notes, with its call ID.
+- The lead score table must add up to 100 points and use only things we can learn on a first call.
+- If something is unknown, write "unknown" instead of guessing.
+```
+
+The "unknown" rule is the same one you used for flagged assumptions in [lesson 2.7](/modules/2/service-package-from-engagement/). In our run, Claude came back with two questions before calling it done: are the point values right (they are its choice, not data), and what about creative agencies, which we never decided on. Answer them. A good ICP run should end with questions like these.
+
+</RunStep>
+
+<h2 id="artifact">Artifact: what you keep</h2>
+
+<ArtifactTree
+  root="fernhill"
+  items={[
+    { path: 'icp.md', what: 'Who, why (numbers), their words, disqualifiers, where to find more, lead score', isNew: true, href: '/lessons/4-1-icp/fernhill-icp-example.md' },
+    { path: '.claude/commands/icp-score.md', what: 'Scores a lead against icp.md (you build it below)', isNew: true },
+    { path: 'CLAUDE.md', what: 'One line pointing every agent at icp.md', isNew: true },
+    { path: 'fernhill-clients.csv', what: 'Source data, unchanged' },
+    { path: 'fernhill-call-notes.md', what: 'Source quotes, unchanged' },
+  ]}
+/>
+
+Click `icp.md` above to see the full file from our run. The part you will use every day is the lead score:
+
+| Criterion | Points |
+|---|---|
+| Business is an e-commerce brand | 35 |
+| Sells on Shopify or marketplaces | 30 |
+| Has 5 to 25 staff | 10 |
+| Came through a client referral or a Shopify partner | 10 |
+| Can send documents monthly | 10 |
+| Has a trigger now (investor asking for closes, missed tax filing) | 5 |
+| **Total** | **100** |
+
+Two things make this file more than a slide. Every claim points back to a number or a call ID, so you can check it. And it lives in your project, so other agents can read it. Add one line to your `CLAUDE.md` (you met project memory in [lesson 1.6](/modules/1/project-memory/)):
+
+```markdown
+## Audience
+Our ideal client is defined in icp.md. Read it before writing any copy, email, ad, or page, and use the client quotes in section 3 instead of inventing benefits.
+```
+
+From now on, when you ask for a landing page or a cold email, Claude writes for the margin-obsessed e-commerce founder, not for "small businesses."
+
+<h2 id="ship">Ship: score real leads</h2>
+
+This is the first slash command you write yourself. (Lesson 3.2 used one, `/email-rewrite`, but sigil installed it for you.) A slash command is a prompt saved as a markdown file in `.claude/commands/`. The file name becomes the command, and whatever you type after it is passed in as the argument. It works like the reviewer files from [lesson 1.5](/modules/1/custom-agents/), except you call it by name. Ask Claude to write this one for you:
+
+```text
+Create a slash command at .claude/commands/icp-score.md. It takes a short lead
+description as its argument, reads icp.md, and replies with:
+- Score: the total from the lead score table, and the band (ideal, fine, refer out)
+- Why: one line per criterion that earned or missed points
+- Missing info: anything the description does not tell us, plus the one question to ask
+- Next step: one action, using the client's own words from icp.md where it helps
+Never guess a criterion the lead description does not cover: count it as 0 and list it
+under missing info.
+```
+
+Claude Code asks permission before it writes inside `.claude/`. Say yes. Type `/` and you should see `icp-score` in the list; if it is missing, restart Claude Code. Then try two leads:
+
+```text
+/icp-score Lead: Juniper & Rye, a candle brand on Shopify and Etsy, 12 staff,
+just lost their bookkeeper before tax season, founder found us via a Shopify partner.
+```
+
+<OutputPreview label="/icp-score, lead 1">
+
+**Score:** 85 (ideal)
+
+**Missing info:** "before tax season" could mean they only want a once-a-year cleanup, which icp.md lists as a disqualifier. Ask: "Are you looking for someone to take over the books every month from now on, or mainly to get you through this tax season?"
+
+**Next step:** Book a first call this week. Open with their fear in their own words: "Will you understand marketplaces and refunds?"
+
+</OutputPreview>
+
+```text
+/icp-score Lead: Casa Lupe, family restaurant, 30 staff, wants the cheapest
+monthly price, receipts are usually a few weeks late.
+```
+
+<OutputPreview label="/icp-score, lead 2">
+
+**Score:** 0 (refer out)
+
+**Next step:** Decline kindly and point them to a lower-cost bookkeeper. icp.md says no new restaurant clients at current prices.
+
+</OutputPreview>
+
+The first lead got the right score and still caught a risk you might have missed on a busy day. The second one gets a polite no in seconds instead of a month of unpaid hours.
+
+<ShipChecklist
+  id="lesson-4-1-icp"
+  items={[
+    'Every number in <code>icp.md</code> traces back to the CSV (spot-check two)',
+    'Every quote has a call ID, and none were invented',
+    'Unknowns say "unknown" instead of a guess',
+    'The lead score adds up to 100 and uses only first-call information',
+    'You answered the questions Claude raised at the end of step 4',
+    '<code>CLAUDE.md</code> points at <code>icp.md</code>',
+    '<code>/icp-score</code> scored one good lead and one bad lead the way you expected',
+  ]}
+/>
+
+### Common mistakes
+
+- **Asking "who is my ideal client?" with no data.** You get a generic persona. Always give Claude the list.
+- **Letting the model make the three decisions.** It will happily pick for you. Who you turn away is a business call.
+- **Writing the ICP once and forgetting it.** Rerun step 1 every quarter on a fresh export. If the table changes, update `icp.md`, and every agent that reads it updates with it.
+
+### Next
+
+[Lesson 4.2](/modules/4/revenue-goal-to-weekly-plan/) turns this ICP into a plan: one revenue goal, broken into the weekly work that reaches these exact clients.
+
+<PackCta
+  name="ICP Kit"
+  price="$19.99"
+  points={[
+    'icp.md template with every section pre-structured and filled-in guidance',
+    '/icp-score ready to drop in, plus /icp-refresh for the quarterly rerun',
+    'Prompt variants for HubSpot, Stripe, QuickBooks, and Xero exports',
+  ]}
+/>
