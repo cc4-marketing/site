@@ -1,0 +1,73 @@
+---
+// Interactive pre-ship checklist with a progress bar. Ticks are a per-reader
+// convenience saved in localStorage (wrapped in try/catch: private mode or
+// blocked storage must never break the page).
+interface Props { id: string; title?: string; items: string[] }
+const { id, title = 'Before you use it', items } = Astro.props;
+---
+<div class="ship-checklist" data-checklist={id}>
+  <header>
+    <h3>{title}</h3>
+    <span class="sc-count"><span data-done>0</span>/{items.length}</span>
+  </header>
+  <div class="sc-bar"><span data-bar></span></div>
+  <ul>
+    {items.map((text, i) => (
+      <li>
+        <label>
+          <input type="checkbox" data-i={i} />
+          <span class="sc-box" aria-hidden="true"></span>
+          <span class="sc-text" set:html={text} />
+        </label>
+      </li>
+    ))}
+  </ul>
+  <p class="sc-done-msg" hidden>All checked. Your ICP is ready for the next lesson.</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.ship-checklist').forEach((root) => {
+    const key = `cc4-checklist:${root.dataset.checklist}`;
+    const boxes = Array.from(root.querySelectorAll<HTMLInputElement>('input[type=checkbox]'));
+    const doneEl = root.querySelector<HTMLElement>('[data-done]')!;
+    const bar = root.querySelector<HTMLElement>('[data-bar]')!;
+    const msg = root.querySelector<HTMLElement>('.sc-done-msg')!;
+    let saved: number[] = [];
+    try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch { saved = []; }
+    boxes.forEach((b) => { b.checked = saved.includes(Number(b.dataset.i)); });
+    const render = () => {
+      const on = boxes.filter((b) => b.checked);
+      doneEl.textContent = String(on.length);
+      bar.style.width = `${(on.length / boxes.length) * 100}%`;
+      msg.hidden = on.length !== boxes.length;
+      try { localStorage.setItem(key, JSON.stringify(on.map((b) => Number(b.dataset.i)))); } catch { /* storage blocked */ }
+    };
+    boxes.forEach((b) => b.addEventListener('change', render));
+    render();
+  });
+</script>
+
+<style>
+  .ship-checklist { margin: 24px 0 32px; border: 3px solid var(--border-color); background: var(--bg-secondary); box-shadow: 8px 8px 0 var(--olive); }
+  .ship-checklist header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 10px; }
+  .ship-checklist h3 { margin: 0 !important; font-size: 1.15rem !important; }
+  .sc-count { font-family: var(--font-display); font-size: 1.3rem; }
+  .sc-bar { height: 8px; margin: 0 18px; background: var(--ink-12); border: 2px solid var(--border-color); }
+  .sc-bar span { display: block; height: 100%; width: 0; background: var(--olive); transition: width 0.2s ease; }
+  .ship-checklist ul { list-style: none; margin: 0; padding: 10px 18px 14px; }
+  .ship-checklist li { padding: 8px 0; border-bottom: 1px dashed var(--ink-30); }
+  .ship-checklist li:last-child { border-bottom: none; }
+  label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .sc-box { flex: none; width: 22px; height: 22px; margin-top: 2px; border: 2px solid var(--border-color); background: var(--bg-secondary); display: grid; place-items: center; }
+  input:checked + .sc-box { background: var(--olive); }
+  input:checked + .sc-box::after { content: '✓'; color: #fff; font-weight: 700; font-size: 0.9rem; }
+  input:focus-visible + .sc-box { outline: 3px solid var(--mustard); outline-offset: 2px; }
+  input:checked ~ .sc-text { color: var(--text-secondary); text-decoration: line-through; }
+  .sc-done-msg { margin: 0; padding: 10px 18px; background: var(--olive); color: #fff; font-weight: 700; }
+</style>
+<style>
+  .ship-checklist ul { margin-left: 0; margin-bottom: 0; }
+  .ship-checklist li { margin-bottom: 0; }
+  .ship-checklist .sc-text :global(code) { font-size: 0.85em; padding: 1px 5px; }
+</style>

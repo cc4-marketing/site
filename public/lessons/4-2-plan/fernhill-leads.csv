@@ -1,0 +1,160 @@
+lead_id,month,segment,source,furthest_stage,quoted_fee_usd,client_id
+L-001,2022-12,Creative agency,linkedin,won,790,FH-022
+L-002,2022-12,Creative agency,linkedin,won,660,FH-029
+L-003,2022-12,E-commerce brand,partner,inquiry,,
+L-004,2022-12,E-commerce brand,referral,won,820,FH-008
+L-005,2023-01,E-commerce brand,referral,inquiry,,
+L-006,2023-02,Construction,referral,call,,
+L-007,2023-02,Construction,referral,won,900,FH-045
+L-008,2023-02,E-commerce brand,search,call,,
+L-009,2023-02,E-commerce brand,search,inquiry,,
+L-010,2023-03,Construction,search,proposal,770,
+L-011,2023-03,Creative agency,search,call,,
+L-012,2023-04,E-commerce brand,referral,won,1060,FH-004
+L-013,2023-04,E-commerce brand,search,call,,
+L-014,2023-04,Restaurant,search,proposal,510,
+L-015,2023-04,Solo consultant,referral,call,,
+L-016,2023-05,Creative agency,search,inquiry,,
+L-017,2023-05,E-commerce brand,referral,won,1050,FH-002
+L-018,2023-05,E-commerce brand,search,inquiry,,
+L-019,2023-05,Restaurant,walk-in,call,,
+L-020,2023-05,Restaurant,walk-in,won,520,FH-021
+L-021,2023-06,Construction,search,won,900,FH-044
+L-022,2023-06,Restaurant,walk-in,proposal,480,
+L-023,2023-07,Creative agency,search,proposal,680,
+L-024,2023-07,E-commerce brand,search,inquiry,,
+L-025,2023-07,Restaurant,walk-in,won,480,FH-013
+L-026,2023-08,Restaurant,walk-in,won,550,FH-017
+L-027,2023-09,E-commerce brand,referral,won,990,FH-007
+L-028,2023-10,E-commerce brand,partner,proposal,1020,
+L-029,2023-10,Restaurant,search,inquiry,,
+L-030,2023-12,Creative agency,referral,won,780,FH-030
+L-031,2023-12,E-commerce brand,referral,call,,
+L-032,2023-12,E-commerce brand,search,call,,
+L-033,2024-01,Creative agency,referral,won,720,FH-025
+L-034,2024-01,Restaurant,search,inquiry,,
+L-035,2024-01,Restaurant,search,won,470,FH-019
+L-036,2024-01,Solo consultant,search,inquiry,,
+L-037,2024-01,Solo consultant,search,inquiry,,
+L-038,2024-02,Construction,search,call,,
+L-039,2024-02,E-commerce brand,referral,inquiry,,
+L-040,2024-02,E-commerce brand,referral,proposal,940,
+L-041,2024-02,Restaurant,walk-in,call,,
+L-042,2024-02,Restaurant,walk-in,inquiry,,
+L-043,2024-02,Solo consultant,referral,won,260,FH-035
+L-044,2024-03,E-commerce brand,referral,won,980,FH-006
+L-045,2024-04,Creative agency,search,won,650,FH-023
+L-046,2024-04,E-commerce brand,partner,won,900,FH-001
+L-047,2024-04,E-commerce brand,search,inquiry,,
+L-048,2024-05,Construction,search,inquiry,,
+L-049,2024-05,Construction,search,won,760,FH-043
+L-050,2024-05,Restaurant,search,call,,
+L-051,2024-05,Restaurant,search,inquiry,,
+L-052,2024-05,Solo consultant,referral,inquiry,,
+L-053,2024-06,Creative agency,linkedin,won,710,FH-028
+L-054,2024-06,E-commerce brand,linkedin,inquiry,,
+L-055,2024-06,E-commerce brand,search,inquiry,,
+L-056,2024-06,Restaurant,walk-in,inquiry,,
+L-057,2024-06,Solo consultant,search,won,310,FH-040
+L-058,2024-07,Creative agency,search,won,780,FH-027
+L-059,2024-07,E-commerce brand,linkedin,call,,
+L-060,2024-07,E-commerce brand,linkedin,inquiry,,
+L-061,2024-07,Restaurant,ads,call,,
+L-062,2024-08,Construction,ads,won,720,FH-046
+L-063,2024-08,Construction,search,call,,
+L-064,2024-08,Restaurant,ads,inquiry,,
+L-065,2024-08,Restaurant,ads,won,470,FH-014
+L-066,2024-08,Solo consultant,search,inquiry,,
+L-067,2024-08,Solo consultant,search,won,320,FH-031
+L-068,2024-09,Solo consultant,linkedin,inquiry,,
+L-069,2024-10,Construction,ads,inquiry,,
+L-070,2024-10,Construction,ads,won,790,FH-041
+L-071,2024-10,E-commerce brand,linkedin,inquiry,,
+L-072,2024-10,Restaurant,search,inquiry,,
+L-073,2024-10,Solo consultant,linkedin,inquiry,,
+L-074,2024-11,Construction,ads,call,,
+L-075,2024-11,E-commerce brand,search,inquiry,,
+L-076,2024-11,Restaurant,search,inquiry,,
+L-077,2024-11,Restaurant,search,inquiry,,
+L-078,2024-12,Construction,search,inquiry,,
+L-079,2024-12,Creative agency,linkedin,won,680,FH-024
+L-080,2024-12,E-commerce brand,search,inquiry,,
+L-081,2024-12,Solo consultant,search,won,270,FH-033
+L-082,2025-01,Solo consultant,search,proposal,320,
+L-083,2025-02,E-commerce brand,linkedin,inquiry,,
+L-084,2025-03,Creative agency,linkedin,proposal,680,
+L-085,2025-04,E-commerce brand,referral,won,990,FH-010
+L-086,2025-04,Restaurant,walk-in,won,470,FH-020
+L-087,2025-04,Solo consultant,linkedin,call,,
+L-088,2025-05,Construction,referral,won,750,FH-042
+L-089,2025-05,Construction,search,inquiry,,
+L-090,2025-05,Creative agency,linkedin,inquiry,,
+L-091,2025-05,E-commerce brand,referral,won,900,FH-011
+L-092,2025-05,E-commerce brand,search,inquiry,,
+L-093,2025-05,Restaurant,search,inquiry,,
+L-094,2025-05,Restaurant,walk-in,won,450,FH-016
+L-095,2025-05,Solo consultant,linkedin,inquiry,,
+L-096,2025-06,E-commerce brand,linkedin,inquiry,,
+L-097,2025-07,Creative agency,linkedin,won,780,FH-026
+L-098,2025-07,Creative agency,search,inquiry,,
+L-099,2025-07,E-commerce brand,partner,won,810,FH-005
+L-100,2025-07,E-commerce brand,referral,won,1090,FH-003
+L-101,2025-07,Solo consultant,search,call,,
+L-102,2025-08,Creative agency,search,inquiry,,
+L-103,2025-08,E-commerce brand,referral,inquiry,,
+L-104,2025-08,E-commerce brand,referral,won,990,FH-009
+L-105,2025-08,Solo consultant,linkedin,won,270,FH-032
+L-106,2025-09,Construction,search,won,770,FH-048
+L-107,2025-09,Restaurant,walk-in,won,540,FH-018
+L-108,2025-09,Solo consultant,referral,won,250,FH-034
+L-109,2025-09,Solo consultant,referral,won,270,FH-039
+L-110,2025-10,E-commerce brand,linkedin,inquiry,,
+L-111,2025-10,E-commerce brand,linkedin,inquiry,,
+L-112,2025-10,E-commerce brand,referral,proposal,930,
+L-113,2025-10,E-commerce brand,search,inquiry,,
+L-114,2025-11,Construction,search,inquiry,,
+L-115,2025-11,E-commerce brand,linkedin,call,,
+L-116,2025-11,E-commerce brand,linkedin,proposal,990,
+L-117,2025-11,E-commerce brand,referral,inquiry,,
+L-118,2025-11,E-commerce brand,search,inquiry,,
+L-119,2025-12,Creative agency,linkedin,call,,
+L-120,2025-12,E-commerce brand,search,inquiry,,
+L-121,2025-12,Restaurant,search,won,420,FH-012
+L-122,2025-12,Solo consultant,search,inquiry,,
+L-123,2026-01,E-commerce brand,linkedin,call,,
+L-124,2026-01,E-commerce brand,referral,proposal,880,
+L-125,2026-02,Construction,search,won,890,FH-047
+L-126,2026-02,Creative agency,linkedin,call,,
+L-127,2026-02,E-commerce brand,referral,inquiry,,
+L-128,2026-03,E-commerce brand,search,inquiry,,
+L-129,2026-03,Solo consultant,linkedin,won,290,FH-037
+L-130,2026-04,Construction,search,inquiry,,
+L-131,2026-04,Creative agency,linkedin,inquiry,,
+L-132,2026-04,Creative agency,referral,call,,
+L-133,2026-04,E-commerce brand,linkedin,inquiry,,
+L-134,2026-04,E-commerce brand,search,inquiry,,
+L-135,2026-04,Restaurant,search,inquiry,,
+L-136,2026-04,Restaurant,search,proposal,440,
+L-137,2026-04,Restaurant,walk-in,won,550,FH-015
+L-138,2026-05,E-commerce brand,referral,call,,
+L-139,2026-05,Restaurant,search,call,,
+L-140,2026-05,Solo consultant,referral,won,270,FH-038
+L-141,2026-05,Solo consultant,search,call,,
+L-142,2026-05,Solo consultant,search,won,220,FH-036
+L-143,2026-06,Restaurant,search,inquiry,,
+L-144,2026-06,Restaurant,walk-in,inquiry,,
+L-145,2026-07,Construction,search,call,,
+L-146,2026-07,Restaurant,search,call,,
+L-147,2026-08,Construction,search,inquiry,,
+L-148,2026-08,E-commerce brand,ads,call,,
+L-149,2026-08,E-commerce brand,ads,inquiry,,
+L-150,2026-08,E-commerce brand,ads,inquiry,,
+L-151,2026-08,E-commerce brand,ads,inquiry,,
+L-152,2026-08,E-commerce brand,ads,inquiry,,
+L-153,2026-08,E-commerce brand,referral,call,,
+L-154,2026-08,Restaurant,search,call,,
+L-155,2026-09,E-commerce brand,referral,call,,
+L-156,2026-09,E-commerce brand,search,call,,
+L-157,2026-09,Solo consultant,search,inquiry,,
+L-158,2026-10,E-commerce brand,search,inquiry,,
+L-159,2026-11,Creative agency,linkedin,inquiry,,

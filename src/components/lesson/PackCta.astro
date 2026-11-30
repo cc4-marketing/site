@@ -1,0 +1,76 @@
+---
+// Done-for-you pack at the end of a lesson. The lesson, prompts and practice data are free;
+// the pack is the ready-to-use files (templates, commands), tested and kept up to date. Polar is not wired yet, so the
+// button joins the course list (existing /api/subscribe) instead of a checkout.
+interface Props { name: string; price: string; points: string[]; status?: 'soon' | 'live'; checkoutUrl?: string }
+const { name, price, points, status = 'soon', checkoutUrl } = Astro.props;
+---
+<aside class="pack-cta">
+  <div class="pc-left">
+    <p class="pc-kicker">Done-for-you files {status === 'soon' ? '· coming soon' : ''}</p>
+    <h3 class="pc-name">{name}</h3>
+    <ul>{points.map((p) => <li>{p}</li>)}</ul>
+    <p class="pc-free">The lesson, the prompts, and the practice data stay free. The pack is the finished files, ready to drop into your project.</p>
+  </div>
+  <div class="pc-right">
+    <p class="pc-price">{price}</p>
+    {status === 'live' && checkoutUrl ? (
+      <a class="pc-btn" href={checkoutUrl}>Get the pack</a>
+    ) : (
+      <form class="pc-form" data-pack-form>
+        <label for="pc-email" class="pc-sr">Email</label>
+        <input id="pc-email" type="email" name="email" required placeholder="you@company.com" autocomplete="email" />
+        <button class="pc-btn" type="submit">Tell me when it ships</button>
+        <p class="pc-msg" data-msg role="status"></p>
+      </form>
+    )}
+  </div>
+</aside>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-pack-form]').forEach((form) => {
+    const msg = form.querySelector<HTMLElement>('[data-msg]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = new FormData(form).get('email');
+      msg.textContent = 'Sending...';
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        msg.textContent = res.ok ? 'Done. You will hear from us when it ships.' : 'Could not sign you up right now. Try again later.';
+      } catch {
+        msg.textContent = 'Could not sign you up right now. Try again later.';
+      }
+    });
+  });
+</script>
+
+<style>
+  .pack-cta { display: grid; grid-template-columns: minmax(0, 1fr) 240px; margin: 40px 0 16px; border: 3px solid var(--border-color); background: var(--plum); color: #fff; box-shadow: 10px 10px 0 var(--mustard); }
+  .pc-left { padding: 24px 26px; }
+  .pc-right { padding: 24px 22px; border-left: 3px solid var(--border-color); background: rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; justify-content: center; }
+  .pc-kicker { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #FFD147; }
+  .pc-name { margin: 4px 0 12px !important; font-family: var(--font-display); font-size: 1.6rem !important; color: #fff !important; }
+  .pack-cta ul { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 4px; }
+  .pack-cta li, .pc-free { color: #f3eaf5; }
+  .pc-free { margin: 0; font-size: 0.85rem; opacity: 0.85; }
+  .pc-price { margin: 0 0 12px; font-family: var(--font-display); font-size: 2.4rem; line-height: 1; color: #fff; }
+  .pc-form { display: grid; gap: 8px; }
+  .pc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  input { padding: 10px; border: 2px solid var(--border-color); font: inherit; background: #fff; color: #2C2C2C; }
+  .pc-btn { display: block; text-align: center; padding: 10px 12px; border: 2px solid var(--border-color); background: var(--mustard); color: var(--ink-on-mustard); font-weight: 700; cursor: pointer; text-decoration: none; font: inherit; font-weight: 700; }
+  .pc-btn:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 #000; }
+  .pc-msg { margin: 0; font-size: 0.82rem; min-height: 1.2em; color: #fff; }
+  @media (max-width: 680px) {
+    .pack-cta { grid-template-columns: 1fr; }
+    .pc-right { border-left: none; border-top: 3px solid var(--border-color); }
+  }
+</style>
+<style>
+  .pack-cta ul { margin-left: 0; }
+  .pack-cta li { margin-bottom: 4px; }
+  .pack-cta p { margin-bottom: 0; }
+</style>

@@ -48,6 +48,17 @@ try {
 } finally {
   clearTimeout(timeout);
 }
+// Dev only: preview the unpublished changelog/next.json draft at the top, so a release can be
+// reviewed locally before the publish workflow POSTs it. Production never reads the draft.
+if (import.meta.env.DEV) {
+  const drafts = import.meta.glob<{ default: Record<string, any> }>('../../changelog/next.json', { eager: true });
+  const draft = Object.values(drafts)[0]?.default;
+  if (draft && !entries.some(e => e.version === draft.version)) {
+    entries.unshift({ id: `draft-${draft.version}`, title: draft.title, summary: draft.summary, type: draft.type,
+      version: draft.version, published_at: new Date().toISOString(), modules: draft.modules, machine_summary: draft.machine_summary });
+    unavailable = false;
+  }
+}
 const groups = new Map<string, ChangelogEntry[]>();
 const typeCounts = new Map<string, number>();
 for (const entry of entries) {

@@ -36,6 +36,9 @@ const EXPECTED_MODULES = [
   '2-service-package-from-engagement',
   '3-merge-campaigns-safely',
   '3-ship-with-sigil',
+  '4-icp-from-client-data',
+  '4-revenue-goal-to-weekly-plan',
+  '4-fix-the-page-they-land-on',
 ];
 
 const MIN_BYTES = 1000;

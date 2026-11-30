@@ -1,0 +1,32 @@
+---
+// "What Claude should hand back" panel. Shows real output from running the
+// step on the sample files, so readers can compare against their own run.
+interface Props { label?: string; note?: string }
+const { label = 'What you should see', note = 'Wording will differ. The numbers should match if you use the sample files.' } = Astro.props;
+---
+<figure class="output-preview">
+  <figcaption><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="op-label">{label}</span></figcaption>
+  <div class="op-body"><slot /></div>
+  {note && <p class="op-note">{note}</p>}
+</figure>
+
+<style>
+  .output-preview { margin: 18px 0 22px; border: 3px solid var(--border-color); background: var(--code-surface); color: var(--code-ink); }
+  figcaption { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 2px solid #4a4a4a; font-size: 0.78rem; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #6b6b6b; }
+  .dot:nth-child(1) { background: #FF8866; } .dot:nth-child(2) { background: #FFD147; } .dot:nth-child(3) { background: #8FBF5A; }
+  .op-label { margin-left: 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .op-body { padding: 14px 18px; font-size: 0.9rem; overflow-x: auto; }
+  .op-body :global(table) { display: table; border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin: 0; }
+  .op-body :global(th), .op-body :global(td) { border: 1px solid #4a4a4a; padding: 5px 9px; text-align: left; color: var(--code-ink); background: transparent; }
+  .op-body :global(th) { color: #FFD147; }
+  .op-body :global(p), .op-body :global(li) { color: var(--code-ink); }
+  .op-body :global(strong) { color: #FFD147; }
+  .op-note { margin: 0; padding: 8px 18px 10px; font-size: 0.78rem; color: #BCBCBC; border-top: 1px dashed #4a4a4a; }
+</style>
+<style>
+  .output-preview .op-body :global(ol), .output-preview .op-body :global(ul) { margin-bottom: 8px; }
+  .output-preview .op-body :global(p) { margin-bottom: 10px; }
+  .output-preview .op-body :global(p:last-child) { margin-bottom: 0; }
+  .output-preview { margin-left: 0; margin-right: 0; }
+</style>

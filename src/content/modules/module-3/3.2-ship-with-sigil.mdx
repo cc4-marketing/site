@@ -18,7 +18,7 @@ order: 20
 
 You've spent the last three modules learning to partner with Claude on briefs, content, analytics, competitive analysis, and SEO. This capstone makes one of those skills **land in someone's inbox** — the post-event follow-up that every Planerio campaign needs but nobody quite wants to write 30 times.
 
-You'll use **[sigil](https://github.com/blacklogos/sigil)** — a small open-source CLI built as the companion artifact to this course. It speaks the same agent-loop philosophy Module 1 introduced: a custom AI agent (`/email-rewrite`) handcrafts one sentence per recipient, while a real CLI handles the boring parts (tokens, tracking, deliverability).
+You'll use **[sigil](https://github.com/blacklogos/sigil)** — a small open-source CLI built as the companion artifact to this course. It speaks the same agent-loop philosophy Module 1 introduced: a slash command that `sig init` installs for you (`/email-rewrite`) handcrafts one sentence per recipient, while a real CLI handles the boring parts (tokens, tracking, deliverability).
 
 > **Heads up — prerequisites matter for this one.** You'll need a terminal, a Cloudflare account, and ~75 minutes. If that's a stretch right now, skim the lesson and bookmark it for when you have an event to send for real. There's also a done-with-you setup offer linked at the end if you'd rather pair on it once.
 
@@ -27,7 +27,7 @@ You'll use **[sigil](https://github.com/blacklogos/sigil)** — a small open-sou
 ### What You'll Learn
 
 - How to take a real attendee list to a sent campaign in under 90 minutes
-- How a custom slash command (built in Module 1 style) integrates with a real tool
+- How a slash command (installed by sigil) integrates with a real tool
 - How to test a campaign with confidence before clicking "send" on a real list
 - Why click-rate on a per-recipient link is more honest signal than open-rate
 
@@ -221,7 +221,9 @@ Two paths:
 - **Bulk-email tools optimize for the wrong thing for VIP-size sends.** When N ≤ 50 and craft matters more than throughput, a CLI + slash command beats a SaaS dashboard.
 - **Click-rate is honest signal. Open-rate isn't.** Choose the metric that reflects intent, not the one that's easy to inflate with a tracking pixel.
 
-> **Course Bonus Complete.** You've shipped a real marketing artifact end-to-end using the agent-loop pattern this course has been building toward. Everything else from here is taste — your tone, your audience, your moments worth sending.
+> **Capstone complete.** You've shipped a real marketing artifact end-to-end using the agent-loop pattern this course has been building toward.
+
+**Next:** [Module 4, Growth Foundations](/modules/4/icp-from-client-data/) turns the same habits on your own business: find your best clients in your own data, plan the month, and fix the page they land on.
 
 ## Loved the Course? Tell Us
 

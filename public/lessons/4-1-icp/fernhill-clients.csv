@@ -1,0 +1,49 @@
+client_id,segment,employees,monthly_fee_usd,hours_per_month,months_active,status,referrals_given,source,late_docs_per_quarter
+FH-047,Construction,23,890,11.2,10,active,0,search,3
+FH-005,E-commerce brand,10,810,5.4,17,active,1,partner,0
+FH-013,Restaurant,38,480,8.6,10,churned,0,walk-in,3
+FH-034,Solo consultant,1,250,2.6,15,active,0,referral,0
+FH-039,Solo consultant,1,270,3.1,15,active,1,referral,0
+FH-032,Solo consultant,1,270,2.9,16,active,0,linkedin,1
+FH-023,Creative agency,12,650,8.1,32,active,2,search,0
+FH-016,Restaurant,10,450,10.9,19,active,0,walk-in,5
+FH-022,Creative agency,14,790,7.3,26,churned,2,linkedin,0
+FH-043,Construction,27,760,11.3,6,churned,0,search,4
+FH-042,Construction,14,750,13.8,19,active,0,referral,2
+FH-024,Creative agency,13,680,6.5,24,active,0,linkedin,0
+FH-048,Construction,21,770,11.7,15,active,0,search,4
+FH-035,Solo consultant,1,260,3.9,34,active,0,referral,1
+FH-026,Creative agency,15,780,8.1,17,active,0,linkedin,1
+FH-037,Solo consultant,1,290,3.3,9,active,1,linkedin,2
+FH-014,Restaurant,15,470,8.4,17,churned,0,ads,5
+FH-033,Solo consultant,1,270,2.8,24,active,0,search,1
+FH-046,Construction,8,720,14.0,8,churned,0,ads,3
+FH-017,Restaurant,17,550,10.7,11,churned,1,walk-in,2
+FH-001,E-commerce brand,17,900,5.6,32,active,3,partner,0
+FH-044,Construction,14,900,13.8,8,churned,0,search,2
+FH-011,E-commerce brand,19,900,6.1,19,active,1,referral,1
+FH-008,E-commerce brand,18,820,6.1,48,active,1,referral,0
+FH-009,E-commerce brand,7,990,5.8,16,active,0,referral,0
+FH-027,Creative agency,9,780,7.4,29,active,1,search,1
+FH-036,Solo consultant,1,220,2.8,7,active,0,search,2
+FH-018,Restaurant,27,540,8.8,15,active,1,walk-in,2
+FH-004,E-commerce brand,16,1060,7.1,44,active,1,referral,0
+FH-003,E-commerce brand,24,1090,5.8,17,active,0,referral,0
+FH-012,Restaurant,32,420,9.1,12,active,1,search,3
+FH-006,E-commerce brand,6,980,6.5,33,active,2,referral,0
+FH-015,Restaurant,9,550,10.7,8,active,0,walk-in,3
+FH-021,Restaurant,19,520,9.0,16,churned,0,walk-in,3
+FH-038,Solo consultant,1,270,2.6,7,active,0,referral,1
+FH-041,Construction,22,790,13.8,26,active,1,ads,4
+FH-030,Creative agency,17,780,6.5,36,active,0,referral,0
+FH-031,Solo consultant,1,320,2.9,28,active,0,search,2
+FH-028,Creative agency,10,710,6.4,19,churned,0,linkedin,0
+FH-019,Restaurant,19,470,9.8,18,churned,0,search,3
+FH-045,Construction,28,900,10.8,7,churned,0,referral,3
+FH-029,Creative agency,4,660,8.3,18,churned,1,linkedin,1
+FH-002,E-commerce brand,12,1050,6.9,15,churned,2,referral,0
+FH-007,E-commerce brand,20,990,6.0,39,active,1,referral,0
+FH-010,E-commerce brand,18,990,6.9,20,active,1,referral,0
+FH-020,Restaurant,11,470,10.8,20,active,0,walk-in,5
+FH-040,Solo consultant,1,310,3.7,30,active,0,search,1
+FH-025,Creative agency,6,720,7.8,16,churned,1,referral,2

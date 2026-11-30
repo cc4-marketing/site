@@ -1,0 +1,55 @@
+---
+// Case card for a lesson. `fictional` stamps it clearly so nobody mistakes an
+// invented company for a real client (decision 2026-11-29: Strategy/ICP cases are fictional).
+interface Props { company: string; tagline: string; stats: { label: string; value: string }[]; fictional?: boolean }
+const { company, tagline, stats, fictional = true } = Astro.props;
+---
+<div class="case-file">
+  {fictional && <span class="case-stamp">Fictional case</span>}
+  <p class="case-kicker">Case file</p>
+  <h3 class="case-company">{company}</h3>
+  <p class="case-tagline">{tagline}</p>
+  <dl class="case-stats">
+    {stats.map((s) => (
+      <div><dt>{s.label}</dt><dd>{s.value}</dd></div>
+    ))}
+  </dl>
+  <div class="case-body"><slot /></div>
+</div>
+
+<style>
+  .case-file {
+    position: relative; margin: 24px 0 32px; padding: 26px 26px 22px;
+    background: var(--tint-rust-1); border: 3px solid var(--border-color);
+    box-shadow: 8px 8px 0 var(--rust);
+  }
+  :global(html[data-theme="dark"]) .case-file { background: var(--bg-primary); }
+  .case-stamp {
+    position: absolute; top: 16px; right: -10px; transform: rotate(4deg);
+    background: var(--plum); color: #fff; padding: 4px 12px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    border: 2px solid var(--border-color);
+  }
+  /* Phones: keep the stamp inside the card so it never widens the page. */
+  @media (max-width: 720px) {
+    .case-stamp { right: 8px; top: -12px; }
+  }
+  .case-kicker { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); }
+  .case-company { margin: 4px 0 2px !important; font-family: var(--font-display); font-size: 1.7rem; }
+  .case-tagline { margin: 0 0 18px; color: var(--text-secondary); }
+  .case-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0; margin: 0 0 18px; border: 2px solid var(--border-color); background: var(--bg-secondary); }
+  .case-stats div { padding: 10px 12px; }
+  .case-stats div + div { border-left: 2px solid var(--border-color); }
+  .case-stats dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); }
+  .case-stats dd { margin: 2px 0 0; font-family: var(--font-display); font-size: 1.35rem; }
+  .case-body :global(p:last-child) { margin-bottom: 0; }
+  @media (max-width: 560px) {
+    .case-stats div + div { border-left: none; border-top: 2px solid var(--border-color); }
+    .case-stamp { right: 8px; }
+  }
+</style>
+<style>
+  .case-file .case-kicker, .case-file .case-tagline { margin-bottom: 0; }
+  .case-file .case-tagline { margin-bottom: 18px; }
+  .case-file .case-stats dd { margin-left: 0; }
+</style>

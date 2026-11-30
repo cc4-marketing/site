@@ -27,6 +27,8 @@ interface Props {
   ogPost?: OgPostInput;
   /** Static page key — resolves to /og/pages/{key}.png (build-time asset). */
   ogPageKey?: OgPageKey;
+  /** Lesson pages carry their own promo; one floating card per page. */
+  floatingBanner?: boolean;
 }
 
 const {
@@ -44,6 +46,7 @@ const {
   showBreadcrumb = true,
   ogPost,
   ogPageKey,
+  floatingBanner = true,
 } = Astro.props;
 
 const siteUrl = "https://cc4.marketing";
@@ -251,7 +254,7 @@ const breadcrumbSchema = {
 </head>
 <body>
   <HelloBar config={hellobar} />
-  <FloatingSideBanner {...promoConfig.floatingBanner} />
+  {floatingBanner && <FloatingSideBanner {...promoConfig.floatingBanner} />}
   <CodeBlockCopy />
   <slot />
 </body>

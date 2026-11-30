@@ -1,0 +1,292 @@
+---
+title: "Fix the Page Your Best Clients Land On"
+module: 4
+lesson: 3
+description: "Audit your homepage against icp.md, rewrite it in your clients' own words, build it as a one-file page, and review it as your ideal client would, before anyone sees it."
+duration: "55 min"
+objectives:
+  - Audit a live page against your ICP and your traffic numbers, section by section
+  - Rewrite the copy using client quotes, with every unproven claim marked instead of invented
+  - Build the new page as a single HTML file you can preview and hand to anyone
+  - Review the copy as your ideal client, then decide what to change
+  - Set one number to watch so you know if the new page worked
+order: 23
+publishedAt: "2026-11-29"
+---
+
+import LessonOutcome from '../../../components/lesson/LessonOutcome.astro';
+import LessonStageRail from '../../../components/lesson/LessonStageRail.astro';
+import CaseFile from '../../../components/lesson/CaseFile.astro';
+import RunStep from '../../../components/lesson/RunStep.astro';
+import OutputPreview from '../../../components/lesson/OutputPreview.astro';
+import ArtifactTree from '../../../components/lesson/ArtifactTree.astro';
+import ShipChecklist from '../../../components/lesson/ShipChecklist.astro';
+import PackCta from '../../../components/lesson/PackCta.astro';
+
+Most small business homepages are written for everyone, so they convince no one. You now have an ICP with your best clients' own words in it. This lesson uses it to audit your page, rewrite it, build it, and test the copy against the person it is for, all before you change anything live.
+
+<LessonOutcome
+  time="55 min"
+  files={[
+    { name: 'homepage-v2.md', what: 'New copy in your clients\' words, with every unproven claim marked [NEED]' },
+    { name: 'fernhill-landing.html', what: 'The new page as one file: open it, share it, hand it to your web person' },
+    { name: 'launch-note.md', what: 'The one number you will compare 4 weeks after launch' },
+  ]}
+  needs={['icp.md from lesson 4.1', 'Your current homepage copy (paste it into a file)', '30 days of basic site numbers, if you have them']}
+/>
+
+<LessonStageRail />
+
+<h2 id="case">Case: a page that attracts the wrong clients</h2>
+
+<CaseFile
+  company="Fernhill Bookkeeping"
+  tagline="Their homepage says 'Bookkeeping Made Simple' to everyone."
+  stats={[
+    { label: 'Visits / 30 days', value: '1,140' },
+    { label: 'Requests', value: '6 (0.5%)' },
+    { label: 'E-commerce requests', value: '1 of 6' },
+    { label: 'Never scroll past Services', value: '71%' },
+  ]}
+>
+
+Fernhill's plan from lesson 4.2 will send founders to the website through referrals and partners. Those founders will land on a page that promises "affordable bookkeeping for small businesses of all sizes" and lists restaurant accounting as a service. Last month, 5 of the 6 requests came from the exact clients icp.md says to turn away. plan.md said to leave the website alone this quarter, to save hours. This lesson tests that call: if the page turns referred founders away, the referrals the plan works for are wasted. As always, Fernhill is invented.
+
+</CaseFile>
+
+<ArtifactTree
+  root="fernhill"
+  items={[
+    { path: 'fernhill-homepage.md', what: 'The current homepage copy, section by section', href: '/lessons/4-3-page/fernhill-homepage.md' },
+    { path: 'fernhill-site-stats.md', what: '30 days: visits, requests, sources, scroll depth, search terms', href: '/lessons/4-3-page/fernhill-site-stats.md' },
+    { path: 'fernhill-call-notes.md', what: 'Already here from lesson 4.1, the source of every quote', href: '/lessons/4-1-icp/fernhill-call-notes.md' },
+    { path: 'icp.md', what: 'Already here from lesson 4.1', href: '/lessons/4-1-icp/fernhill-icp-example.md' },
+  ]}
+/>
+
+**Using your own site?** Copy the visible text of your homepage into a markdown file, one heading per section, in page order. For stats, any analytics tool gives you visits, sources, and top search terms. If you track form submissions or booked calls, add those. No stats at all? Skip that file. The audit still works, it just has fewer numbers to point at.
+
+<h2 id="run">Run: audit, rewrite, build, review</h2>
+
+Stay in the same `fernhill` folder. Add the two new files above; `icp.md`, the call notes and `CLAUDE.md` are already there. Skipped the earlier lessons? Save [our icp.md](/lessons/4-1-icp/fernhill-icp-example.md) as `icp.md` and download the call notes into a new `fernhill` folder.
+
+```bash
+cd fernhill
+claude
+```
+
+<RunStep n={1} title="Audit the page against your ICP" time="10 min">
+
+Before you rewrite, find out what is wrong and why. Tie every finding to a number, so you are fixing causes, not tastes.
+
+```text
+Read icp.md, fernhill-homepage.md and fernhill-site-stats.md.
+
+Audit the homepage against our ideal client. One table row per section: section, what
+our ideal client needs to see there (cite the icp.md section), what the page says now,
+verdict (keep, fix, or cut).
+Then the 3 problems most likely behind the 0.5% request rate and why only 1 of 6
+requests was e-commerce, each tied to a number from the stats.
+Do not rewrite anything yet. Under 300 words.
+```
+
+<OutputPreview label="Claude Code, run on the sample files (4 of 6 rows shown)">
+
+| Section | Ideal client needs to see | Page now | Verdict |
+|---|---|---|---|
+| Hero | Shopify and marketplace brands, "numbers ready before the Monday ad meeting" (§1, §3) | "Bookkeeping Made Simple", "all sizes", "affordable" | Fix |
+| Services | Monthly closes, marketplaces, refunds, multi-state sales tax (§1, §3) | Year-end cleanup, restaurant and construction accounting | Fix |
+| Why choose us | 9% churn, 27-month tenure, partner link (§2, §5) | "All industries", "every budget" | Fix |
+| Testimonials | E-commerce founders on margins and investor closes (§3) | Two anonymous, generic quotes | Fix |
+
+1. **The copy attracts the clients you turn away.** Search brings 61% of visits, and the top terms are "cheap bookkeeping" and "restaurant bookkeeper". The page answers them with "affordable" and "restaurant accounting".
+2. **Founders see nothing for them before they leave.** 71% never scroll past Services, and above that point the page never says Shopify, marketplaces, or margin.
+3. **Referred visitors get no reason to ask.** Their biggest fear ("Will you understand marketplaces and refunds?") is never answered.
+
+</OutputPreview>
+
+The page is not "bad copy". It is good copy for restaurants, which is exactly the problem. Problem 1 also explains why the fix is not just a nicer headline: the search terms bringing people in are the wrong ones, and that will not change overnight. The page has to work for the visitors your plan sends, referrals and partners.
+
+</RunStep>
+
+<RunStep n={2} title="Rewrite in their words" time="15 min">
+
+Lesson [2.3](/modules/2/marketing-copy/) wrote landing copy from a brief. This time the copy comes from your clients' own words, so three rules carry the prompt: quotes must be exact and traceable, missing facts get a `[NEED: ...]` marker instead of a guess, and a short list of words is banned because they say nothing.
+
+```text
+Read icp.md, fernhill-call-notes.md and fernhill-homepage.md. Write new homepage copy
+as homepage-v2.md, for the e-commerce founder described in icp.md.
+
+Sections: hero (headline under 10 words, one-line subhead, one button), the problem in
+their words, what they get every month, their fear answered (marketplaces and refunds),
+proof, how it starts, who it is not for, final call to action.
+
+Rules:
+- Client quotes come word for word from the call notes. Put the call ID in an HTML
+  comment after each one, and mark any quote used as a testimonial with
+  [NEED: client permission].
+- No claim we cannot back with icp.md or the call notes. If a number would help but we
+  do not have it, write [NEED: ...] instead of inventing it.
+- One button text, used everywhere.
+- Do not use: simple, reliable, affordable, all sizes, all industries.
+```
+
+<OutputPreview label="homepage-v2.md, first sections">
+
+**Headline:** Know your real margin per product, every month.
+
+**Subhead:** Monthly bookkeeping for e-commerce brands selling on Shopify, Amazon and other marketplaces.
+
+**Button:** Book a first call
+
+**The problem, in your words:** *"I don't need someone to explain debits to me. I need my numbers ready before the Monday ad meeting."*
+
+**What you get every month:**
+- A clean monthly close. `[NEED: the day of the month books are closed by]`
+- Your real margin per product.
+- Sales tax. `[NEED: what we do on sales tax: filing, tracking, or flagging deadlines, and in how many states]`
+
+</OutputPreview>
+
+The headline came from a client's mouth (FH-call-06: "knowing my real margin per product every month"), not from a brainstorm. And our run left **11 `[NEED]` markers**. Each one is a question only Fernhill can answer: what day the books close, what they do on sales tax, whether clients agree to be quoted. A page full of honest gaps beats a page full of confident guesses, because every guess on a homepage is a promise someone will hold you to.
+
+Claude also asked two questions at the end: should the quote in the problem section need permission too, since it is a client's words on a public page, and is Fernhill OK publishing internal numbers like churn? Both are good catches. The answer to the first one is yes.
+
+[Read the full homepage-v2.md from our run](/lessons/4-3-page/fernhill-homepage-v2-example.md).
+
+</RunStep>
+
+<RunStep n={3} title="Build it as one file" time="10 min">
+
+Copy in a markdown file is hard to judge. A page you can open is not. Ask for a single HTML file: no build step, no framework, nothing to install. You can open it on your phone, send it to a colleague, or hand it to whoever runs your site.
+
+```text
+Turn homepage-v2.md into a single-file landing page, fernhill-landing.html.
+Plain HTML and CSS in one file, no frameworks, no external scripts or fonts, readable
+on a phone.
+Keep the copy exactly as written. Keep every [NEED: ...] marker visible and style it so
+it is easy to spot before launch. Drop the HTML comments with call IDs from the visible
+page but keep them in the source.
+Calm, professional look: one accent color, generous spacing, large readable text.
+One button style, every button links to #book.
+```
+
+![The page Claude built from homepage-v2.md: headline, one green button, a client quote, and yellow NEED markers in the service list](/lessons/4-3-page/fernhill-landing-v2-top.jpg)
+
+That is the actual file from our run, unedited. [Open fernhill-landing.html](/lessons/4-3-page/fernhill-landing-v2.html) in your browser and resize the window to see it on a phone width. The yellow boxes are the `[NEED]` markers: nobody can miss them, and the page cannot go live until they are gone.
+
+Claude ended with a decision for you: what should `#book` be at launch, a booking link, an embedded scheduler, or a form? It did not pick one, because that is your call.
+
+</RunStep>
+
+<RunStep n={4} title="Review it as your ideal client" time="10 min">
+
+You wrote the page, so you cannot read it cold. In [lesson 1.5](/modules/1/custom-agents/) you built reviewer personas by hand; here the reviewer is the founder in icp.md, built from real data. Ask Claude to read it as that founder, on a phone, in a hurry. Tell it not to edit anything: you want a list to decide on, not a silent rewrite.
+
+```text
+Read icp.md and homepage-v2.md.
+
+Review the page as the founder in icp.md: a 12-person Shopify brand owner reading it on
+a phone between ad meetings.
+List the 5 lines most likely to make them leave or doubt, in page order. For each: the
+line, why (cite icp.md), and a replacement of about the same length.
+Then one sentence: would this founder book a call, yes or no, and the single change that
+matters most.
+Do not edit any file.
+```
+
+<OutputPreview label="Claude Code, run on the sample files (3 of the 5 lines shown)">
+
+**1. "A clean monthly close."** Their pain is timing: "I need my numbers ready before the Monday ad meeting" (§3). A close with no date answers nothing.
+*Replace:* "Books closed by day [X] each month, before your ad meeting."
+
+**2. "Sales tax."** A missed filing in two states is what made them look for help (§1). Two bare words on the thing that burned them reads like you don't do it.
+*Replace:* "Sales tax [filed / tracked] in all [N] states you sell in."
+
+**4. "We've kept the books for 11 e-commerce brands. 1 of them has left."** On a phone, "has left" is the phrase that sticks.
+*Replace:* "10 of the 11 e-commerce brands we've taken on are still with us."
+
+**Would they book?** Probably yes, because the headline uses their words. The change that matters most: explain how marketplace payouts, fees and refunds show up in product margin, since that is their biggest fear before signing.
+
+</OutputPreview>
+
+Item 4 is the kind of thing you will not see yourself. "11 brands, 1 left" is true and sounds fine to the person who wrote it. To a founder skimming on a phone it reads as "people leave". Same fact, said the other way round, and it turns into proof.
+
+Take what you agree with and put it into `homepage-v2.md` yourself, or ask Claude to apply the ones you pick. Either way, you decide, line by line.
+
+</RunStep>
+
+<h2 id="artifact">Artifact: what you keep</h2>
+
+<ArtifactTree
+  root="fernhill"
+  items={[
+    { path: 'homepage-v2.md', what: 'The new copy, quotes traced to call IDs, gaps marked [NEED]', isNew: true, href: '/lessons/4-3-page/fernhill-homepage-v2-example.md' },
+    { path: 'fernhill-landing.html', what: 'The page as one file, ready to preview or hand off', isNew: true, href: '/lessons/4-3-page/fernhill-landing-v2.html' },
+    { path: 'launch-note.md', what: 'The baseline number and the date you will check it', isNew: true },
+    { path: 'fernhill-homepage.md', what: 'The old copy, kept for the before/after' },
+  ]}
+/>
+
+Your `CLAUDE.md` from lesson 4.1 already tells every agent in this folder to read icp.md before writing copy. Make the banned words stick the same way, so you never repeat them in a prompt (lesson [1.6](/modules/1/project-memory/) did this with its "Never Use" list):
+
+```markdown
+## Words we never use
+simple, reliable, affordable, all sizes, all industries
+```
+
+Write the next ad, email, or partner one-pager in this folder and it starts from the same client, the same words, and the same banned list.
+
+<h2 id="ship">Ship: clear the markers, then measure</h2>
+
+The page is ready to go live when there are no `[NEED]` markers left and every quote has the client's yes. Find the markers in one line:
+
+```bash
+grep -n "NEED" homepage-v2.md
+```
+
+Then write down what you will compare, before you launch, so you cannot move the goalposts later. Ask Claude:
+
+```text
+Read fernhill-site-stats.md. Write launch-note.md: the launch date, the baseline request
+rate and the e-commerce share of requests from these stats, and the date 4 weeks after
+launch when we compare. Add one line on what would make the comparison unfair (for
+example a change in traffic sources). Under 80 words.
+```
+
+For Fernhill the baseline is **0.5% of visits requesting a call, and 1 in 6 requests from e-commerce**. Four weeks after launch, you look at those two numbers again. The second one matters more. A page that gets fewer requests, all from ideal clients, is a better page.
+
+<ShipChecklist
+  id="lesson-4-3-page"
+  items={[
+    'The audit tied each problem to a number, not to taste',
+    'Every quote in <code>homepage-v2.md</code> matches the call notes word for word',
+    'Every client quoted on the page has said yes in writing',
+    '<code>grep NEED</code> finds nothing: every gap is answered or the line is cut',
+    'There is one button text, and you know where it goes at launch',
+    'You opened the page on a phone and read it start to finish',
+    'You picked which review suggestions to keep, line by line',
+    '<code>launch-note.md</code> records the baseline and the check date',
+  ]}
+/>
+
+### Common mistakes
+
+- **Rewriting before auditing.** You end up with a nicer page that has the same problem.
+- **Letting Claude fill the gaps.** "Books closed by the 5th" sounds great until you miss it. If you do not know the date, the page should not promise one.
+- **Quoting clients without asking.** Call notes are private. A public quote needs a yes, even a happy one.
+- **Judging by total requests.** The point was the right requests. Watch the e-commerce share.
+
+### What you built in Module 4
+
+Three files that work together: `icp.md` says who you serve, `plan.md` says how you reach them each week, and the page says the right thing when they arrive. Each one was made from your own data, checked by you, and lives in your project, where every future agent can read it.
+
+<PackCta
+  name="Landing Page Kit"
+  price="$19.99"
+  points={[
+    'A landing page template with the eight ICP-driven sections and [NEED] styling built in',
+    '/page-audit and /copy-review commands that read icp.md',
+    'A launch-note and 4-week comparison sheet, plus a client quote permission email',
+  ]}
+/>

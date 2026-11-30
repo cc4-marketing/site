@@ -151,7 +151,7 @@ body {
 }
 
 body:has(.hello-bar.visible) {
-  padding-top: 42px;
+  padding-top: var(--hellobar-h, 42px);
 }
 
 /* Custom Scrollbar */

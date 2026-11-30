@@ -1,0 +1,51 @@
+---
+// "What you walk away with" box at the top of a lesson: the files you will
+// own, the time it takes, and what to have ready before you start.
+interface Props { files: { name: string; what: string }[]; time: string; needs: string[] }
+const { files, time, needs } = Astro.props;
+---
+<div class="outcome" aria-label="Lesson outcome">
+  <div class="outcome-main">
+    <p class="outcome-kicker">By the end you will have</p>
+    <ul class="outcome-files">
+      {files.map((f) => (
+        <li><code>{f.name}</code><span>{f.what}</span></li>
+      ))}
+    </ul>
+  </div>
+  <aside class="outcome-side">
+    <p class="outcome-kicker">Time</p>
+    <p class="outcome-time">{time}</p>
+    <p class="outcome-kicker">Have ready</p>
+    <ul class="outcome-needs">{needs.map((n) => <li>{n}</li>)}</ul>
+  </aside>
+</div>
+
+<style>
+  .outcome {
+    display: grid; grid-template-columns: minmax(0, 1fr) 220px;
+    border: 3px solid var(--border-color); margin: 0 0 32px;
+    background: var(--bg-secondary);
+  }
+  .outcome-main { padding: 22px 24px; }
+  .outcome-side { padding: 22px 20px; border-left: 3px solid var(--border-color); background: var(--tint-plum-1); }
+  .outcome-kicker { margin: 0 0 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+  .outcome-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .outcome-files li { display: flex; flex-direction: column; gap: 2px; }
+  .outcome-files code { font-size: 0.95rem; font-weight: 700; color: var(--rust); background: none; padding: 0; }
+  .outcome-files span { font-size: 0.92rem; color: var(--text-primary); }
+  .outcome-time { font-family: var(--font-display); font-size: 1.8rem; margin: 0 0 16px; line-height: 1; }
+  .outcome-needs { margin: 0; padding-left: 18px; font-size: 0.88rem; display: grid; gap: 4px; }
+  :global(html[data-theme="dark"]) .outcome-side { background: var(--bg-primary); }
+  @media (max-width: 720px) {
+    .outcome { grid-template-columns: 1fr; }
+    .outcome-side { border-left: none; border-top: 3px solid var(--border-color); }
+  }
+</style>
+<style>
+  .outcome .outcome-files, .outcome .outcome-needs { margin-left: 0; margin-bottom: 0; }
+  .outcome .outcome-files li { margin-bottom: 0; }
+  .outcome .outcome-needs li { margin-bottom: 0; }
+  .outcome .outcome-files code { border: none; background: none; padding: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .outcome p { margin-bottom: 8px; }
+</style>

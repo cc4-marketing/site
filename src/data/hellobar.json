@@ -1,6 +1,15 @@
 {
   "bars": [
     {
+      "id": "hellobar-module-4-growth-foundations",
+      "enabled": true,
+      "text": "New: Module 4, Growth Foundations. Find your best clients, plan the month, fix the page they land on",
+      "linkText": "Start Module 4",
+      "linkUrl": "/modules/4/icp-from-client-data/?utm_source=hellobar&utm_campaign=module-4-growth-foundations",
+      "endsAt": "2026-12-20T23:59:59+07:00",
+      "cooldownDays": 3
+    },
+    {
       "id": "hellobar-changelog-v0-7-0",
       "enabled": true,
       "text": "What's new: a new Lesson 3.1 on safe merge campaigns, 4 new blog posts, and more",
