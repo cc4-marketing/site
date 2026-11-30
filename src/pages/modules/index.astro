@@ -3,6 +3,7 @@ import { jsonLd } from 'site-kick/lib/json-ld.js';
 // Modules hub — lists all modules + lessons. Reads from the content collection
 // so adding a lesson is one file edit; no separate config to update.
 import { getCollection } from 'astro:content';
+import { isNewLesson } from '../../lib/lesson-new-badge';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -12,6 +13,7 @@ const moduleNames: Record<number, string> = {
   1: 'Core Concepts',
   2: 'Advanced Applications',
   3: 'Capstone',
+  4: 'Growth Foundations',
 };
 
 const moduleBlurbs: Record<number, string> = {
@@ -19,6 +21,7 @@ const moduleBlurbs: Record<number, string> = {
   1: 'Master files, agents, automation, and project memory.',
   2: 'Apply Claude Code to real Planerio campaigns end-to-end.',
   3: 'Ship a real personalized follow-up campaign with sigil.',
+  4: 'Find your best clients, plan the month, and fix the page they land on.',
 };
 
 const all = (await getCollection('modules')).sort((a, b) => a.data.order - b.data.order);
@@ -76,7 +79,7 @@ const curriculumSchema = {
       {[...grouped.entries()].map(([modNum, entries]) => (
         <article class="module-block" id={`module-${modNum}`}>
           <header class="module-head">
-            <div class="module-tag">Module {modNum}</div>
+            <div class="module-tag">Module {modNum}{entries.some((e) => isNewLesson(e.data.publishedAt)) && <span class="new-badge">New</span>}</div>
             <h2>{moduleNames[modNum] ?? `Module ${modNum}`}</h2>
             <p class="module-blurb">{moduleBlurbs[modNum] ?? ''}</p>
             <p class="module-meta">{entries.length} {entries.length === 1 ? 'lesson' : 'lessons'}</p>
@@ -88,7 +91,7 @@ const curriculumSchema = {
                 <a href={lessonHref(e)} class="lesson-link">
                   <span class="lesson-num">{e.data.module}.{e.data.lesson}</span>
                   <span class="lesson-body">
-                    <span class="lesson-title">{e.data.title}</span>
+                    <span class="lesson-title">{e.data.title}{isNewLesson(e.data.publishedAt) && <span class="new-badge">New</span>}</span>
                     <span class="lesson-desc">{e.data.description}</span>
                   </span>
                   {e.data.duration && <span class="lesson-duration">{e.data.duration}</span>}
@@ -105,6 +108,7 @@ const curriculumSchema = {
 </BaseLayout>
 
 <style>
+  .new-badge { display: inline-block; margin-left: 8px; vertical-align: middle; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: var(--olive, #6B8E23); color: #fff; padding: 1px 6px; line-height: 1.5; }
   .modules-hub {
     padding: 120px 24px 80px;
     max-width: 960px;

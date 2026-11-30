@@ -12,6 +12,8 @@ const modulesCollection = defineCollection({
     duration: z.string().optional(),
     objectives: z.array(z.string()).optional(),
     order: z.number(),
+    // Drives the auto-expiring NEW badge (src/lib/lesson-new-badge.ts).
+    publishedAt: z.coerce.date().optional(),
   }),
 });
 
