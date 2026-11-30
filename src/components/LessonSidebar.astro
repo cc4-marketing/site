@@ -2,6 +2,7 @@
 // Sticky lesson sidebar: groups all lessons by module, highlights current lesson,
 // shows overall progress count. Desktop = sticky column; mobile = off-canvas drawer.
 import { getCollection } from 'astro:content';
+import { isNewLesson } from '../lib/lesson-new-badge';
 
 interface Props {
   currentEntryId: string;
@@ -14,6 +15,7 @@ const moduleNames: Record<number, string> = {
   1: 'Core Concepts',
   2: 'Advanced Applications',
   3: 'Capstone',
+  4: 'Growth Foundations',
 };
 
 const all = (await getCollection('modules')).sort((a, b) => a.data.order - b.data.order);
@@ -77,22 +79,25 @@ const currentModule = currentEntry?.data.module ?? 0;
 
   <nav class="sidebar-modules" aria-label="Modules and lessons">
     {[...grouped.entries()].map(([modNum, entries]) => (
-      <section class={`sidebar-module ${modNum === currentModule ? 'is-current' : ''}`}>
-        <h3 class="sidebar-module-title">
+      <details class={`sidebar-module ${modNum === currentModule ? 'is-current' : ''}`} open={modNum === currentModule}>
+        <summary class="sidebar-module-title">
           <span class="sidebar-module-num">M{modNum}</span>
           <span class="sidebar-module-name">{moduleNames[modNum] ?? `Module ${modNum}`}</span>
-        </h3>
+          {entries.some((e) => isNewLesson(e.data.publishedAt)) && <span class="new-badge">New</span>}
+          <span class="sidebar-module-count">{entries.length}</span>
+        </summary>
         <ol class="sidebar-lessons">
           {entries.map((e) => (
             <li class={`sidebar-lesson ${e.id === currentEntryId ? 'is-active' : ''}`}>
               <a href={lessonHref(e)} aria-current={e.id === currentEntryId ? 'page' : undefined}>
                 <span class="lesson-num">{e.data.module}.{e.data.lesson}</span>
                 <span class="lesson-title">{e.data.title}</span>
+                {isNewLesson(e.data.publishedAt) && <span class="new-badge">New</span>}
               </a>
             </li>
           ))}
         </ol>
-      </section>
+      </details>
     ))}
   </nav>
 
@@ -128,19 +133,20 @@ const currentModule = currentEntry?.data.module ?? 0;
     if (e.key === 'Escape' && sidebar?.classList.contains('is-open')) close();
   });
 
-  // Scroll the active lesson into view inside the sidebar on load.
-  const active = sidebar?.querySelector('.sidebar-lesson.is-active');
-  active?.scrollIntoView({ block: 'center' });
+  // Center the active lesson inside the sidebar only. scrollIntoView also scrolled the page.
+  const active = sidebar?.querySelector<HTMLElement>('.sidebar-lesson.is-active');
+  if (sidebar && active) sidebar.scrollTop = active.offsetTop - sidebar.clientHeight / 2;
 </script>
 
 <style>
+  .new-badge { flex: none; align-self: center; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: var(--olive, #6B8E23); color: #fff; padding: 1px 6px; line-height: 1.5; }
   /* === Desktop sticky sidebar === */
   .lesson-sidebar {
     position: sticky;
-    top: 100px; /* clears the fixed header */
+    top: calc(var(--hellobar-h, 0px) + var(--header-h, 72px) + 24px);
     align-self: start;
     width: 260px;
-    max-height: calc(100vh - 120px);
+    max-height: calc(100vh - var(--hellobar-h, 0px) - var(--header-h, 72px) - 48px);
     overflow-y: auto;
     background: var(--bg-secondary);
     border: 3px solid var(--border-color);
@@ -199,21 +205,33 @@ const currentModule = currentEntry?.data.module ?? 0;
     color: var(--text-primary);
   }
 
+  /* Only the current module is open; the rest collapse to one line each. */
   .sidebar-modules {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 10px;
   }
-
   .sidebar-module-title {
     font-family: var(--font-display);
     font-size: 0.95em;
-    margin: 0 0 8px;
     display: flex;
     align-items: baseline;
     gap: 8px;
     color: var(--text-primary);
+    cursor: pointer;
+    list-style: none;
+    padding: 4px 0;
   }
+  .sidebar-module-title::-webkit-details-marker { display: none; }
+  .sidebar-module[open] > .sidebar-module-title { margin-bottom: 6px; }
+  .sidebar-module-count {
+    margin-left: auto;
+    font-family: var(--font-body);
+    font-size: 0.75em;
+    color: var(--text-secondary);
+  }
+  .sidebar-module-count::after { content: ' ▸'; }
+  .sidebar-module[open] .sidebar-module-count::after { content: ' ▾'; }
   .sidebar-module-num {
     background: var(--plum);
     color: white;

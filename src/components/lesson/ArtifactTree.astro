@@ -1,0 +1,43 @@
+---
+// File tree of what the lesson leaves in the reader's project, with download
+// links for the starter files hosted under /public/lessons/.
+interface Item { path: string; what: string; href?: string; isNew?: boolean }
+interface Props { root: string; items: Item[] }
+const { root, items } = Astro.props;
+---
+<div class="artifact-tree">
+  <p class="at-root">{root}/</p>
+  <ul>
+    {items.map((it) => (
+      <li>
+        <span class="at-path">
+          {it.href ? <a href={it.href} download>{it.path}</a> : it.path}
+          {it.isNew && <span class="at-new">you create</span>}
+        </span>
+        <span class="at-what">{it.what}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .artifact-tree { margin: 18px 0 24px; border: 3px solid var(--border-color); background: var(--bg-secondary); font-size: 0.92rem; }
+  .at-root { margin: 0; padding: 10px 16px; border-bottom: 3px solid var(--border-color); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; background: var(--tint-rust-1); }
+  :global(html[data-theme="dark"]) .at-root { background: var(--bg-primary); }
+  .artifact-tree ul { list-style: none; margin: 0; padding: 6px 0; }
+  .artifact-tree li { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px; padding: 7px 16px 7px 34px; position: relative; }
+  .artifact-tree li::before { content: '├─'; position: absolute; left: 14px; color: var(--ink-50); font-family: ui-monospace, Menlo, monospace; }
+  .artifact-tree li:last-child::before { content: '└─'; }
+  .at-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .at-path a { color: var(--rust); font-weight: 700; }
+  .at-new { font-family: var(--font-body); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: var(--olive); color: #fff; padding: 1px 6px; }
+  .at-what { color: var(--text-secondary); }
+  .at-path { min-width: 0; overflow-wrap: anywhere; }
+  /* Same specificity as the base rule, or the phone layout never applies. */
+  @media (max-width: 600px) { .artifact-tree li { grid-template-columns: 1fr; gap: 2px; padding-right: 12px; } }
+</style>
+<style>
+  .artifact-tree ul { margin-left: 0; margin-bottom: 0; }
+  .artifact-tree li { margin-bottom: 0; }
+  .artifact-tree .at-root { margin-bottom: 0; }
+</style>

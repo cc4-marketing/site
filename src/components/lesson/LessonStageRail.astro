@@ -1,0 +1,86 @@
+---
+// Sticky four-stage map for Module 4+ lessons: Case -> Run -> Artifact -> Ship.
+// Each stage links to an anchor in the lesson body; a small script marks the
+// stage currently in view so readers always know where they are.
+interface Stage { id: string; label: string; hint: string }
+interface Props { stages?: Stage[] }
+const {
+  stages = [
+    { id: 'case', label: 'Case', hint: 'The problem' },
+    { id: 'run', label: 'Run', hint: 'Do it in Claude Code' },
+    { id: 'artifact', label: 'Artifact', hint: 'What you keep' },
+    { id: 'ship', label: 'Ship', hint: 'Check and use it' },
+  ],
+} = Astro.props;
+---
+<nav class="stage-rail" aria-label="Lesson stages">
+  <ol>
+    {stages.map((s, i) => (
+      <li>
+        <a href={`#${s.id}`} data-stage={s.id}>
+          <span class="stage-n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="stage-text">
+            <span class="stage-label">{s.label}</span>
+            <span class="stage-hint">{s.hint}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.stage-rail a[data-stage]'));
+  const targets = links
+    .map((a) => document.getElementById(a.dataset.stage!))
+    .filter((el): el is HTMLElement => !!el);
+  // Active stage = last stage heading above the reading line. IntersectionObserver missed
+  // headings skipped over by a jump or a fast scroll, leaving the wrong stage lit.
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.35;
+    let current = targets[0]?.id;
+    for (const t of targets) if (t.getBoundingClientRect().top <= line) current = t.id;
+    links.forEach((a) => a.classList.toggle('is-active', a.dataset.stage === current));
+  };
+  if (targets.length) {
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+</script>
+
+<style>
+  /* Flush under the fixed header so nothing scrolls visibly between them. */
+  .stage-rail {
+    position: sticky;
+    top: calc(var(--hellobar-h, 0px) + var(--header-h, 72px));
+    z-index: 30; /* above code copy buttons, below the fixed header (100) */
+    margin: 0 0 40px;
+    background: var(--bg-secondary);
+    border: 3px solid var(--border-color);
+    box-shadow: 0 6px 0 var(--bg-secondary), 0 9px 0 var(--border-color);
+  }
+  .stage-rail ol { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
+  /* Undo prose li margins, which left a strip under each cell. */
+  .stage-rail li { margin: 0; padding: 0; display: flex; }
+  .stage-rail li + li { border-left: 3px solid var(--border-color); }
+  .stage-rail a {
+    flex: 1; display: flex; gap: 10px; align-items: center;
+    padding: 10px 14px; text-decoration: none; color: var(--text-primary);
+    transition: background 0.15s ease;
+  }
+  .stage-rail a:hover { background: var(--tint-rust-1); }
+  .stage-rail a.is-active { background: var(--mustard); color: var(--ink-on-mustard); }
+  .stage-n { font-family: var(--font-display); font-size: 1.4rem; line-height: 1; }
+  .stage-text { display: flex; flex-direction: column; min-width: 0; }
+  .stage-label { font-weight: 700; font-size: 0.95rem; }
+  .stage-hint { font-size: 0.75rem; color: inherit; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Phones: label only, so four cells fit in ~300px without overflowing the page. */
+  @media (max-width: 720px) {
+    .stage-hint, .stage-n { display: none; }
+    .stage-rail li + li { border-left-width: 2px; }
+    .stage-rail a { justify-content: center; padding: 8px 2px; min-width: 0; }
+    .stage-label { font-size: 0.8rem; }
+  }
+</style>

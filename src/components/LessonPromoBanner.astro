@@ -4,15 +4,13 @@ interface Props {
     storageKey?: string;
     cooldownDays?: number;
     linkUrl?: string;
-    releaseNotesUrl?: string;
 }
 
 const {
     enabled = true,
-    storageKey = "lesson-promo-m3-sigil-capstone",
+    storageKey = "lesson-promo-m4-growth-foundations",
     cooldownDays = 3,
-    linkUrl = "https://cc4.marketing/modules/3/ship-with-sigil/",
-    releaseNotesUrl = "https://github.com/blacklogos/sigil"
+    linkUrl = "/modules/4/icp-from-client-data/",
 } = Astro.props;
 ---
 
@@ -24,31 +22,31 @@ const {
             </svg>
         </button>
 
-        <div class="lesson-promo-badge">NEW CAPSTONE</div>
+        <div class="lesson-promo-badge">NEW MODULE</div>
 
-        <h4 class="lesson-promo-title">Module 3: Ship with sigil</h4>
+        <h4 class="lesson-promo-title">Module 4: Growth Foundations</h4>
 
         <p class="lesson-promo-desc">
-            Send personalized post-event follow-ups end-to-end with sigil &mdash; an open-source CLI built for marketers, inside Claude Code.
+            Three hands-on lessons on one fictional bookkeeping firm, Fernhill. Find the clients worth more of, plan the month, then fix the page they land on.
         </p>
 
         <ul class="lesson-promo-highlights">
-            <li>75-minute hands-on capstone</li>
-            <li>Custom <code>/email-rewrite</code> slash command (Module 1 style)</li>
-            <li>Real send pipeline on Cloudflare Workers</li>
-            <li>Open-source CLI, MIT licensed</li>
+            <li>4.1 ICP from your own client data</li>
+            <li>4.2 One revenue goal to a weekly plan</li>
+            <li>4.3 Rewrite the page your best clients see</li>
+            <li>Practice data and every prompt free</li>
         </ul>
 
         <div class="lesson-promo-actions">
             <a href={linkUrl} class="lesson-promo-btn">
-                Start the lesson
+                Start Module 4
             </a>
-            <a href={releaseNotesUrl} target="_blank" rel="noopener noreferrer" class="lesson-promo-link">
-                See the source &rarr;
+            <a href="/changelog/" class="lesson-promo-link">
+                What changed &rarr;
             </a>
         </div>
 
-        <p class="lesson-promo-note">From the same team that built this course.</p>
+        <p class="lesson-promo-note">Free to read. Done-for-you files optional.</p>
     </div>
 )}
 
@@ -261,16 +259,14 @@ const {
                 promo.classList.add('visible');
             };
 
-            // Show after 2s or 30% scroll, whichever comes first
-            const timer = setTimeout(show, 2000);
+            // Only once the reader is near the end, so it never sits on top of the lesson body.
 
             const onScroll = () => {
                 const scrollTop = window.scrollY;
                 const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                if (docHeight > 0 && (scrollTop / docHeight) * 100 >= 30) {
+                if (docHeight > 0 && (scrollTop / docHeight) * 100 >= 85) {
                     show();
                     window.removeEventListener('scroll', onScroll);
-                    clearTimeout(timer);
                 }
             };
             window.addEventListener('scroll', onScroll, { passive: true });
@@ -281,7 +277,6 @@ const {
                 promo.classList.remove('visible');
                 localStorage.setItem(storageKey, String(Date.now()));
                 window.removeEventListener('scroll', onScroll);
-                clearTimeout(timer);
                 setTimeout(() => promo.remove(), 350);
             });
         } else {

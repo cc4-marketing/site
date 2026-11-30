@@ -27,6 +27,7 @@ const moduleNames: Record<number, string> = {
   1: 'Core Concepts',
   2: 'Advanced Applications',
   3: 'Capstone',
+  4: 'Growth Foundations',
 };
 const moduleName = moduleNames[module] ?? `Module ${module}`;
 // /modules/<n>/ is not a page; point at the module's anchor on the hub so the
@@ -74,7 +75,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<BaseLayout title={pageTitle} description={description} type="article" showCourseSchema={false} showBreadcrumb={false}>
+<BaseLayout title={pageTitle} description={description} type="article" showCourseSchema={false} showBreadcrumb={false} floatingBanner={false}>
   <script type="application/ld+json" set:html={jsonLd(breadcrumbSchema)} />
   <script type="application/ld+json" set:html={jsonLd(lessonSchema)} />
   <Header />
@@ -117,7 +118,7 @@ const breadcrumbSchema = {
     </div>
   </main>
 
-  <LessonPromoBanner {...promoConfig.lessonBanner} />
+  <LessonPromoBanner {...promoConfig.lessonBanner} enabled={promoConfig.lessonBanner.enabled && module !== 4} />
   <Footer />
 </BaseLayout>
 
@@ -128,7 +129,7 @@ const breadcrumbSchema = {
     background: var(--bg-primary);
     /* Two-column layout on desktop: sidebar + content, centered as a pair. */
     display: grid;
-    grid-template-columns: 260px minmax(0, 800px);
+    grid-template-columns: 260px minmax(0, 1040px);
     gap: 32px;
     justify-content: center;
     align-items: start;
@@ -136,7 +137,7 @@ const breadcrumbSchema = {
 
   .lesson-content {
     background: var(--bg-secondary);
-    padding: 60px;
+    padding: 56px;
     border: 3px solid var(--border-color);
     box-shadow: 12px 12px 0 var(--mustard);
     color: var(--text-primary);
@@ -219,6 +220,14 @@ const breadcrumbSchema = {
     margin-bottom: 20px;
   }
 
+  /* Wide column for code, tables and outputs; running text keeps a readable line length. */
+  .prose > :global(p),
+  .prose > :global(ul),
+  .prose > :global(ol),
+  .prose > :global(blockquote) {
+    max-width: 46em;
+  }
+
   .prose :global(ul), .prose :global(ol) {
     margin-left: 24px;
     margin-bottom: 24px;
@@ -260,6 +269,38 @@ const breadcrumbSchema = {
     margin: 24px 0;
     font-style: italic;
     color: var(--text-primary);
+  }
+
+  /* Tables scroll inside their own box on phones instead of widening the page. */
+  .prose :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 0.92em;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose :global(th) {
+    font-weight: 700;
+    border-bottom-width: 2px;
+  }
+
+  .prose :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 24px 0 12px;
+    border: 3px solid var(--border-color);
+    box-shadow: 6px 6px 0 var(--mustard);
   }
 
   .prose :global(a) {
@@ -317,7 +358,7 @@ const breadcrumbSchema = {
   /* Mobile / narrow: collapse to single column; sidebar becomes the drawer FAB. */
   @media (max-width: 1024px) {
     .lesson-container {
-      grid-template-columns: minmax(0, 800px);
+      grid-template-columns: minmax(0, 1040px);
     }
   }
 
