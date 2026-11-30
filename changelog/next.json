@@ -16,9 +16,15 @@
       "kind": "tag",
       "ref": "changelog/v0.7.0"
     },
-    "head": "613e5523aeecd9d247e3e613d2e533260c4e4bad"
+    "head": "153c491b49a18a12462c5fe5a4078fabb991f1ee"
   },
   "commits": [
+    {
+      "sha": "153c491",
+      "type": "fix",
+      "subject": "fix(og): include Module 4 lessons in og:smoke expected modules",
+      "body": ""
+    },
     {
       "sha": "ef343f8",
       "type": "feat",
@@ -74,5 +80,5 @@
   ],
   "summary": "Module 4 is new: three lessons on one fictional bookkeeping firm, Fernhill. Find your ICP in your own client data, turn one revenue goal into a weekly plan, and fix the page your best clients land on. The course now has 5 modules and 23 lessons. Module 4 lessons follow four stages (Brief, Run, Artifact, Ship) with copyable prompts, practice data, and outputs from real Claude Code runs. Lessons stay free; an optional done-for-you file pack is offered per lesson. New lessons carry a NEW badge in the lesson sidebar and on the modules page for 30 days. Lesson pages are wider for code, tables, and outputs, and the sidebar opens only the module you are in. The hello bar no longer covers the header or the lesson sidebar, and lesson pages no longer scroll sideways on phones. The hello bar now runs on a schedule, so announcements start and end on their own. Module 4 now runs in one project folder from start to finish, its practice data reconciles across all three lessons, and earlier lessons no longer say the course ends before Module 4.",
   "slug": "module-4-growth-foundations-and-a-wider-lesson-vie",
-  "machine_summary": "ef343f8 feat(course): Module 4 Growth Foundations, lessons 4.1 to 4.3 with optional DFY packs; 2b7812e feat(modules): NEW badge that expires 30 days after publishedAt; e5f8346 feat(lessons): wider reading column, one-module sidebar, stage rail and lesson blocks; 440ad7a fix(layout): hello bar no longer covers header, sidebar, or stage rail; 72c1e0a fix(hellobar): serve /hellobar.json at request time, not prerendered; b6082d6 feat(changelog): suggest a site-kick hellobar new command on publish; 398d7c1 feat(hellobar): run the hello bar on the site-kick scheduled hellobar.json"
+  "machine_summary": "153c491 fix(og): include Module 4 lessons in og:smoke expected modules; ef343f8 feat(course): Module 4 Growth Foundations, lessons 4.1 to 4.3 with optional DFY packs; 2b7812e feat(modules): NEW badge that expires 30 days after publishedAt; e5f8346 feat(lessons): wider reading column, one-module sidebar, stage rail and lesson blocks; 440ad7a fix(layout): hello bar no longer covers header, sidebar, or stage rail; 72c1e0a fix(hellobar): serve /hellobar.json at request time, not prerendered; b6082d6 feat(changelog): suggest a site-kick hellobar new command on publish; 398d7c1 feat(hellobar): run the hello bar on the site-kick scheduled hellobar.json"
 }
