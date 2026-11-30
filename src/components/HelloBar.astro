@@ -60,7 +60,6 @@ const external = (url: string) => /^https?:\/\//.test(url);
     .hello-bar.visible {
         transform: translateY(0);
         opacity: 1;
-        margin-bottom: 42px;
     }
 
     .hello-bar.hiding {
@@ -114,8 +113,13 @@ const external = (url: string) => /^https?:\/\//.test(url);
 
     @media (max-width: 600px) {
         .hello-bar {
-            padding: 10px 40px 10px 16px;
-            font-size: 0.82em;
+            padding: 8px 36px 8px 12px;
+            font-size: 0.78em;
+            line-height: 1.35;
+        }
+
+        .hello-bar-icon {
+            display: none;
         }
 
         .hello-bar-content {
@@ -141,10 +145,15 @@ const external = (url: string) => /^https?:\/\//.test(url);
     const bar = shown as HTMLElement | null;
     if (bar) {
         bar.hidden = false;
-        setTimeout(() => bar.classList.add('visible'), 100);
+        // Header and sticky lesson UI read --hellobar-h so the bar pushes them down instead of covering them.
+        const root = document.documentElement;
+        const setH = () => root.style.setProperty('--hellobar-h', `${bar.offsetHeight}px`);
+        setTimeout(() => { bar.classList.add('visible'); setH(); }, 100);
+        window.addEventListener('resize', () => { if (bar.isConnected) setH(); });
         bar.querySelector('.hello-bar-close')?.addEventListener('click', () => {
             bar.classList.add('hiding');
             bar.classList.remove('visible');
+            root.style.setProperty('--hellobar-h', '0px');
             try { localStorage.setItem(bar.dataset.id!, String(Date.now())); } catch { /* storage blocked */ }
             setTimeout(() => bar.remove(), 300);
         });
