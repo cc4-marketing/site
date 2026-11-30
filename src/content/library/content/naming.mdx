@@ -1,0 +1,63 @@
+---
+name: Naming
+category: content
+type: skill
+tagline: Turn a naming brief into scored names, each with an emoji anchor and a short story.
+description: "A Claude Code skill that turns a vague naming need into a brief, draws on mythology, culture, or a symbol system without copying canon names, generates 12 to 20 candidates in clusters, scores the best on memorability and story strength, and writes an Origin, Transformation, Destiny story for each finalist."
+access: free
+repoUrl: https://github.com/cc4-marketing/naming-skill
+related:
+  - b2b-enterprise-naming
+  - brand-voice
+  - notes-humanizer
+author: tri-vo
+tags:
+  - naming
+  - branding
+  - strategy
+updatedAt: 2026-12-01
+publishedAt: 2026-12-01
+metaDescription: "A Claude Code skill for brand, product, and campaign names: clustered candidates, 1 to 5 scores, and a short story for every finalist."
+faq:
+  - q: "How is this different from B2B Enterprise Naming?"
+    a: "This one is the story-driven register: it borrows themes and sound patterns from myth, culture, or a symbol system, which suits consumer brands, products, and codenames. B2B Enterprise Naming does the opposite and sticks to plain business vocabulary for internal platforms and enterprise buyers."
+  - q: "Does it check trademarks or domains?"
+    a: "No. It flags that every customer-facing name still needs a separate trademark and domain check, and it never claims a name is available."
+  - q: "What do I need to give it?"
+    a: "At minimum: what you are naming, the energy it should carry, and any hard constraints like length or banned words. If you skip the rest, it asks before generating."
+---
+
+Most naming sessions end with a flat list of 50 words and no way to choose. This skill runs the process a naming agency would: write the brief, pick an inspiration frame, generate names in distinct clusters, score them, and tell a short story for the finalists so you can defend the pick in a meeting.
+
+## What it does
+
+**Brief first.** If your request is vague, it asks what is being named, who has to say it, the energy you want, and your constraints, then restates all of it as a one-block brief.
+
+**Clusters, not a flat list.** It returns 12 to 20 candidates grouped into 3 to 5 directions: safest commercial, strongest story, sharp modern, poetic, and codename style. Each name gets one emoji as a visual anchor. If a name needs three emoji to explain, it gets cut.
+
+**Scores and stories.** The best candidates are rated 1 to 5 on memorability, pronounceability, distinctiveness, story strength, fit, and room to grow. Each finalist gets four short lines: Icon, Origin, Transformation, Destiny.
+
+**Plain warnings.** It says when a name is beautiful but commercially weak, flags emoji that clash with a culture or a famous brand, and reminds you that trademark checks are still on you.
+
+## Example
+
+```text
+> Use the naming skill. We need a name for a privacy-first analytics product.
+```
+
+You get a brief, about 20 names in 4 clusters, scores for the top picks, and a shortlist like:
+
+```text
+🧭 Bearing: the direction you hold when the map runs out
+🪶 Sigil: a personal seal pressed into wax; "this came from me"
+```
+
+## Install
+
+Free. Clone it into your Claude Code skills directory, then restart Claude Code.
+
+```bash
+git clone https://github.com/cc4-marketing/naming-skill ~/.claude/skills/naming
+```
+
+Reusable briefs for naming workshops live in `references/prompt-template.md` inside the repo.
