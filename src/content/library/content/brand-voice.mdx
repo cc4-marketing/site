@@ -1,0 +1,57 @@
+---
+name: Brand Voice
+category: content
+type: skill
+tagline: Review copy against your voice guide; every flag cites a rule and comes with a rewrite.
+description: "A Claude Code skill that reads your brand-voice.md guide, scores a draft on each voice trait, quotes every off-brand phrase with the rule it breaks, and proposes an on-brand rewrite with a one-line reason. It can also draft the voice guide for you from copy you already like."
+access: free
+repoUrl: https://github.com/cc4-marketing/brand-voice-skill
+related:
+  - brand-voice-memory
+  - notes-humanizer
+  - naming
+author: tri-vo
+tags:
+  - brand voice
+  - editing
+  - copy review
+updatedAt: 2026-12-01
+publishedAt: 2026-12-01
+metaDescription: "A Claude Code skill that reviews copy against your brand voice guide, cites the rule behind every flag, and suggests an on-brand rewrite."
+faq:
+  - q: "How is this different from the Brand Voice Memory Block?"
+    a: "The memory block sits in CLAUDE.md and shapes what Claude writes. This skill reviews copy after it exists, including copy written by people, and shows exactly which rule each phrase breaks. Many teams use both."
+  - q: "What if we don't have a voice guide yet?"
+    a: "Give it three pieces of copy you love, one you hate, and a line about your audience. It drafts brand-voice.md from the template in the repo and asks you to confirm it before it reviews anything."
+  - q: "Will it change facts or product names?"
+    a: "No. Rewrites keep facts, numbers, claims, legal text, and product names as written. When the guide says nothing about a phrase, the skill says so instead of inventing a rule."
+---
+
+Voice feedback usually sounds like taste: "make it warmer", "this doesn't sound like us". Writers can't act on that. This skill reviews against a written guide, so every comment points to a rule the writer can learn and reuse.
+
+## What it does
+
+**Reads your guide.** It works from one file, `brand-voice.md`, with your voice traits ("direct, not blunt"), tone for each situation, words you use and never use, and mechanics like headline case and numbers.
+
+**Scores the draft.** Each voice trait gets a 1 to 5, plus word choice and mechanics, and a one-line verdict: ship, small edits, or rewrite.
+
+**Flags with receipts.** Every off-brand span is quoted exactly, tied to the rule it breaks, and paired with one rewrite and a short reason.
+
+```text
+Verdict: small edits (3 flags)
+
+1. "We're thrilled to announce"
+   Rule: Words we never use ("thrilled", announcement openers)
+   Rewrite: "Starting today, you can"
+   Why: leads with what the reader gets.
+```
+
+## Install
+
+Free. Clone it into your Claude Code skills directory, then restart Claude Code.
+
+```bash
+git clone https://github.com/cc4-marketing/brand-voice-skill ~/.claude/skills/brand-voice
+```
+
+Copy `references/voice-guide-template.md` from the repo to `brand-voice.md` in your project and fill it in, or ask the skill to draft it with you.
