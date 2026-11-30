@@ -9,6 +9,10 @@ For changes to the interactive course content, see the [course repo](https://git
 
 ## [Unreleased]
 
+### Added
+
+- /skills gallery: CC4M Claude agent skills with a page per skill, GitHub source, `.skill` download, and a stack cart that builds one install command.
+
 ## [0.8.0] - 2026-11-30
 
 ### Added

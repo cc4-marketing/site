@@ -37,6 +37,7 @@ export function buildCc4LlmsTxt(input: { posts: LlmsPost[]; lessons: LlmsLesson[
       { title: 'All Lessons', level: 3, links: lessons },
       { title: 'Marketing Library', body: LIBRARY },
       { title: 'Library Entries', level: 3, links: entries },
+      { title: 'Skills', body: SKILLS },
       { title: 'Free Tools', body: FREE_TOOLS },
       { title: 'Changelog API', body: CHANGELOG_API },
       { title: 'For AI Agents and Students', body: FOR_AGENTS },
@@ -51,6 +52,7 @@ const ABOUT = `CC4.Marketing is an open-source course that teaches AI-powered ma
 const SITE_STRUCTURE = `- Homepage: https://cc4.marketing/
 - Blog: https://cc4.marketing/blog/
 - Blog Authors hub: https://cc4.marketing/blog/authors/
+- Skills gallery: https://cc4.marketing/skills/{slug}/
 - Author detail pages: https://cc4.marketing/blog/authors/{slug}/ (e.g. /tri-vo/, /alice-marketer/)
 - Course Modules hub: https://cc4.marketing/modules/
 - Course Lessons: https://cc4.marketing/modules/{module}/{lesson-slug}/
@@ -66,6 +68,12 @@ const COURSE_MODULES = `- Module 0: Getting Started (4 lessons, 30 min) — Inst
 - Module 2: Advanced Applications (7 lessons, 4-5 hours) — Campaign briefs, content strategy, copy, analytics, SEO, service packaging
 - Module 3: Capstone (2 lessons, 135 min) — Lesson 3.1: Send Merge Campaigns at Scale, Safely — bulk, structured personalization with a full safe-send protocol, using a free Resend account and an open starter kit (https://github.com/blacklogos/campaign-merge-kit). Lesson 3.2: Ship a Real Follow-Up with sigil, an open-source CLI inside Claude Code (https://github.com/blacklogos/sigil) — real send pipeline on Cloudflare Workers, custom \`/email-rewrite\` slash command, per-recipient handcrafted sentences for VIP-size sends.
 - Module 4: Growth Foundations (3 lessons, 150 min): one fictional bookkeeping firm, Fernhill. Lesson 4.1: find your ICP in your own client data. Lesson 4.2: turn one revenue goal into a weekly plan with a /weekly-review command. Lesson 4.3: fix the page your best clients land on. Lessons are free; optional done-for-you file packs are sold separately.`;
+
+const SKILLS = `Curated Claude agent skills (SKILL.md bundles) from the CC4 Marketing team. Each skill page renders the SKILL.md inline and offers the GitHub source, a downloadable \`.skill\` file, and install instructions.
+
+- Skills gallery: https://cc4.marketing/skills/
+- [Naming Skill](https://cc4.marketing/skills/naming/): turn an abstract naming brief into scored, narrative-backed name candidates
+- [Brand Voice Skill](https://cc4.marketing/skills/brand-voice/): review and rewrite copy against a defined brand voice, tone, and language standard`;
 
 const LIBRARY = `The Marketing Library is a curated directory of free Claude Code prompts, slash commands, subagents, and MCP lists for marketers. Every entry is a real, copyable artifact organized into 9 categories.
 
