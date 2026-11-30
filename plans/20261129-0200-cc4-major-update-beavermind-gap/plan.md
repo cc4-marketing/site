@@ -6,7 +6,7 @@ Ngày: 2026-11-29. Trạng thái: đã chốt hướng (2026-11-29), chờ phase
 
 - Nội dung mới đi thành Module 4 riêng.
 - Quiz 60s thu email: để báo bài mới và làm nền cho doanh thu (xem phase 05).
-- Mô hình trả phí: bắt đầu chỉ với skill pack $19.99 (đúng plan 07-18). Các tầng cao hơn ở phase 05 để dành, chưa làm.
+- Mô hình trả phí (cập nhật 2026-11-29 sau bài thử 4.1): lý thuyết miễn phí, file DFY tính tiền. Bài học, prompt, dữ liệu luyện tập và output mẫu miễn phí. Template, slash command đã test, bản cho export thật là gói DFY $19.99 mỗi bài. Các tầng cao hơn ở phase 05 để dành.
 - Plan nằm trong repo `cc4-marketing/site`.
 
 ## Nguồn
@@ -48,7 +48,7 @@ Ngày: 2026-11-29. Trạng thái: đã chốt hướng (2026-11-29), chờ phase
 | 02 | phase-02-new-modules.md | Module 4: Strategy, ICP/positioning, Landing/CRO | 01 |
 | 03 | phase-03-extend-existing.md | AEO, voice of customer, email reactivation, paid ads | 01 |
 | 04 | phase-04-topic-hubs-quiz-30-day.md | Hub theo chủ đề nối module với library, quiz thu email, kế hoạch 30 ngày | 02, 03 |
-| 05 | phase-05-monetization.md | Skill pack $19.99 nối với quiz; tầng cao hơn để dành | 04 (quiz + list) |
+| 05 | phase-05-monetization.md | Gói DFY $19.99 mỗi bài, nối với quiz; tầng cao hơn để dành | 04 (quiz + list) |
 
 Mỗi phase ship độc lập (một release + changelog). Thứ tự: 02, 03, 04. Phase 05 có thể ship pack đầu tiên song song với 02.
 

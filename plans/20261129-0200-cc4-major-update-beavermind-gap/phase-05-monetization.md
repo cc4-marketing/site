@@ -1,6 +1,13 @@
 # Phase 05: thang trả phí
 
-## Quyết định (2026-11-29)
+## Quyết định (2026-11-29, cập nhật sau bài thử 4.1)
+
+Lý thuyết miễn phí, file DFY tính tiền. Ranh giới:
+
+- Miễn phí: nội dung bài, mọi prompt, dữ liệu luyện tập hư cấu (Fernhill), output mẫu, cách tự viết command.
+- DFY $19.99 mỗi bài: template sạch, slash command đã test trên nhiều input, bản prompt cho export thật (HubSpot, Stripe, QuickBooks, Xero), cập nhật về sau.
+- File DFY không nằm trong repo site (repo public). Bản nháp ở `~/Projects/tasks/20261129-cc4-module-4-dfy-packs/`.
+
 
 Bắt đầu chỉ với skill pack $19.99. Mọi tầng cao hơn (kit, cohort, team, audit) bên dưới chỉ là phương án để dành, chưa làm. Mở lại khi có tín hiệu ở mục "Khi nào mở tầng tiếp theo".
 

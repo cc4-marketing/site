@@ -9,6 +9,32 @@ For changes to the interactive course content, see the [course repo](https://git
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-11-30
+
+### Added
+
+- Module 4, Growth Foundations: three new lessons that run the growth basics on one fictional bookkeeping firm, Fernhill. [4.1 Find Your ICP in Your Own Client Data](https://cc4.marketing/modules/4/icp-from-client-data/), [4.2 Turn One Revenue Goal Into a Weekly Plan](https://cc4.marketing/modules/4/revenue-goal-to-weekly-plan/), and [4.3 Fix the Page Your Best Clients Land On](https://cc4.marketing/modules/4/fix-the-page-they-land-on/). Each lesson ships practice data and sample outputs from real Claude Code runs. Course now: 5 modules, 23 lessons.
+- New lesson layout for Module 4: a sticky four-stage rail (Brief, Run, Artifact, Ship), case files, copyable prompt steps, output previews, and a file tree of what you create.
+- Done-for-you file packs: lessons, prompts, and practice data stay free; an optional pack per Module 4 lesson holds the finished templates and tested slash commands. The lesson CTA collects interest by email until checkout opens.
+- NEW badge on lessons in the sidebar and on the modules hub. It reads each lesson's `publishedAt` date and expires on its own after 30 days.
+
+### Changed
+
+- Lesson pages read wider: the content column grows from 800px to 1040px so code, tables, and outputs use the full width, while paragraphs keep a readable line length. Tables scroll sideways on phones.
+- Lesson sidebar: only the current module opens; the others fold into one line each, and the page no longer jumps on load.
+- Hello bar, floating banner, and the in-lesson promo now point to Module 4. Lesson pages show one promo at a time, and only after 85% of the lesson is read.
+- Lesson count updated to 23 across the FAQ, homepage, intro lesson, OG image, README, and llms files. The FAQ now explains the optional done-for-you packs.
+- The hello bar now runs on a schedule: each bar has a start and end time, the visitor's clock picks the active one, and `/hellobar.json` shows what the current deploy carries. Each changelog release prints a ready hello bar command for its announcement.
+
+### Fixed
+
+- The hello bar no longer covers the header or the lesson sidebar; both move down by the bar's measured height and move back when it closes.
+- The lesson stage rail sits flush under the header and highlights the section you are reading.
+- Lesson pages no longer scroll sideways on phones (the file tree's mobile rule never applied).
+- Course consistency pass: all of Module 4 now runs in one project folder, so `CLAUDE.md`, `icp.md` and `/icp-score` carry from lesson to lesson. The 4.2 lead log is now Fernhill's full lead history, with every won lead tied to a client from 4.1, and its outputs come from a fresh run. Call notes point at real client rows. Lesson 3.2 says sigil installs `/email-rewrite` (it was not built in Module 1), lesson 2.6 no longer says the course ends there, 3.2 links on to Module 4, and the homepage module list includes Modules 3 and 4 correctly.
+
+## [0.7.0] - 2026-10-01
+
 ### Added
 
 - Offline Notes launch: new blog post ["Offline Notes: Keep the Reason You Saved It"](https://cc4.marketing/blog/offline-notes-keep-the-reason/) introducing the free offline Chrome extension for article saving, highlights, and Markdown notes, with the v1.4.1 tester at [notes.cc4.marketing](https://notes.cc4.marketing).
@@ -26,6 +52,10 @@ For changes to the interactive course content, see the [course repo](https://git
 - Course lesson count reconciled to 19 (then 20 with Module 3.1 above) across the README, FAQ, homepage, OG image, and the llms files (previously drifted between 17 and 18). The blog publish helper (`publish_post.py`) now auto-appends new posts to `llms.txt` and `llms-full.txt` on publish, so AI crawlers pick them up without a manual edit.
 - The former Lesson 3.1 (sigil capstone) is now 3.2, at the same URL (`/modules/3/ship-with-sigil/`).
 
+### Removed
+
+- Remove the unused `/api/feedback` endpoint and its GitHub issue creation path.
+
 ### Fixed
 
 - Render changelog entries in the initial HTML rather than fetching them only in the browser. Preserve interactive filters and search, avoid a duplicate header fetch, return a temporary 503 on upstream failure, and keep active filter labels readable on hover.
@@ -33,10 +63,6 @@ For changes to the interactive course content, see the [course repo](https://git
 - Require same-origin JSON subscription requests when an Origin is present. Reject unavailable rate-limit bindings instead of allowing unlimited sends; retain the three-request-per-minute limit.
 - Reject cross-origin changelog admin mutations, while preserving same-origin forms and authenticated JSON automation. Escape feed HTML and XML.
 - Check Worker upload size against Cloudflare's current 64 MiB uncompressed limit. The old compressed-size ceiling is obsolete; gzip remains diagnostic output.
-
-### Removed
-
-- Remove the unused `/api/feedback` endpoint and its GitHub issue creation path.
 
 ## [0.6.0] - 2026-07-17
 
@@ -226,7 +252,9 @@ Initial public release of the CC4.Marketing website.
 - GitHub Pages deployment via GitHub Actions
 - Cloudflare DNS/CDN configuration
 
-[unreleased]: https://github.com/cc4-marketing/site/compare/v0.6.0...HEAD
+[unreleased]: https://github.com/cc4-marketing/site/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/cc4-marketing/site/compare/changelog/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/cc4-marketing/site/compare/v0.6.0...changelog/v0.7.0
 [0.6.0]: https://github.com/cc4-marketing/site/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/cc4-marketing/site/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/cc4-marketing/site/compare/v0.2.0...v0.4.0

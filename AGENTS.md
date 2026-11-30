@@ -33,3 +33,10 @@
 ## Deployment Notes
 - Deployments run via GitHub Actions to GitHub Pages on pushes to `main`.
 - Avoid breaking changes in `src/pages/` without coordinating routing impacts.
+
+## Changelog (every change, no prompt needed)
+- Any change a visitor or student can notice (new or edited lesson, blog post, library entry, feature, UI fix, copy or pricing change) adds a bullet under `## [Unreleased]` in `CHANGELOG.md` in the same commit, without waiting to be asked (Added, Changed, Deprecated, Removed, Fixed, Security order). Small edits fold into an existing bullet. Pure refactors and `chore:` commits stay out.
+- The live /changelog reads the changelog API, one entry per version. It is fed by `changelog/next.json`: the weekly `changelog-draft.yml` opens a PR with it, and merging to main runs `changelog-publish.yml` (POST, tag `changelog/vX.Y.Z`). `changelog-worker/data/entries.json` is legacy, do not edit it.
+- Cutting a release by hand: move Unreleased into `## [X.Y.Z] - date`, bump `package.json` and `package-lock.json`, write `changelog/next.json` with `applyCopy` from `scripts/lib/changelog-entry.mjs` (it rejects dashes and hype words), and set `range.head` to the last commit the release covers. `npm run dev` shows the draft at the top of /changelog.
+- New lessons get `publishedAt: "YYYY-MM-DD"` (release day) so the NEW badge shows for 30 days. Keep lesson counts in sync (FAQ, homepage, intro lesson, OG image, README, llms files).
+- Merging to main and pushing tags publish live: ask first.

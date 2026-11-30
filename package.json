@@ -1,7 +1,7 @@
 {
   "name": "cc4.marketing",
   "type": "module",
-  "version": "0.6.0",
+  "version": "0.8.0",
   "engines": {
     "node": ">=22.16.0 <23"
   },
