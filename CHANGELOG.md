@@ -12,6 +12,7 @@ For changes to the interactive course content, see the [course repo](https://git
 ### Added
 
 - Two free skills in the Marketing Library: Naming (scored, story-backed name shortlists) and Brand Voice (reviews copy against your voice guide and cites the rule behind every flag).
+- Naming and Brand Voice now have a one-file `.skill` download on their library pages, next to the git clone option.
 
 ## [0.8.0] - 2026-11-30
 
