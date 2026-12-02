@@ -13,6 +13,7 @@ For changes to the interactive course content, see the [course repo](https://git
 
 - Two free skills in the Marketing Library: Naming (scored, story-backed name shortlists) and Brand Voice (reviews copy against your voice guide and cites the rule behind every flag).
 - Naming and Brand Voice now have a one-file `.skill` download on their library pages, next to the git clone option.
+- Module 4 launch: new blog post ["Module 4: Find Your Best Clients, Then Go Get Them"](https://cc4.marketing/blog/module-4-growth-foundations/) walking through all three Growth Foundations lessons with the real outputs, illustrations, and a FAQ.
 
 ## [0.8.0] - 2026-11-30
 

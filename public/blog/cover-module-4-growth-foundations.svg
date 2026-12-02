@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5F1E8"/>
+      <stop offset="50%" style="stop-color:#EDE8DC"/>
+      <stop offset="100%" style="stop-color:#E5DDD0"/>
+    </linearGradient>
+    <pattern id="dots" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2C2C2C" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="#5C3A6B"/>
+  <rect x="40" y="60" width="6" height="510" fill="#B85C3C"/>
+
+  <!-- Card 1: client table -->
+  <rect x="96" y="106" width="320" height="330" fill="#E8B923" opacity="0.4"/>
+  <rect x="80" y="90" width="320" height="330" fill="#FFFFFF" stroke="#2C2C2C" stroke-width="3"/>
+  <rect x="80" y="90" width="320" height="48" fill="#2C2C2C"/>
+  <text x="240" y="121" font-family="Georgia, serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#F5F1E8">4.1 CLIENTS</text>
+  <text x="100" y="166" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#5C3A6B">SEGMENT</text>
+  <text x="290" y="166" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#5C3A6B">$/HR</text>
+  <text x="345" y="166" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#5C3A6B">CHURN</text>
+  <rect x="92" y="180" width="296" height="40" fill="#B85C3C"/>
+  <text x="100" y="206" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">E-commerce</text>
+  <text x="290" y="206" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">155</text>
+  <text x="345" y="206" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">9%</text>
+  <g font-family="Arial, sans-serif" font-size="15" fill="#2C2C2C" opacity="0.55">
+    <text x="100" y="250">Agency</text><text x="290" y="250">99</text><text x="345" y="250">44%</text>
+    <text x="100" y="290">Consultant</text><text x="290" y="290">89</text><text x="345" y="290">0%</text>
+    <text x="100" y="330">Construction</text><text x="290" y="330">65</text><text x="345" y="330">50%</text>
+    <text x="100" y="370">Restaurant</text><text x="290" y="370">51</text><text x="345" y="370">50%</text>
+  </g>
+  <g stroke="#2C2C2C" stroke-opacity="0.1" stroke-width="1">
+    <line x1="92" y1="228" x2="388" y2="228"/><line x1="92" y1="268" x2="388" y2="268"/>
+    <line x1="92" y1="308" x2="388" y2="308"/><line x1="92" y1="348" x2="388" y2="348"/>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path d="M 418 255 L 460 255" stroke="#2C2C2C" stroke-width="3"/>
+  <polygon points="460,246 476,255 460,264" fill="#2C2C2C"/>
+
+  <!-- Card 2: plan -->
+  <rect x="506" y="106" width="270" height="330" fill="#5C3A6B" opacity="0.25"/>
+  <rect x="490" y="90" width="270" height="330" fill="#FFFFFF" stroke="#2C2C2C" stroke-width="3"/>
+  <rect x="490" y="90" width="270" height="48" fill="#2C2C2C"/>
+  <text x="625" y="121" font-family="Georgia, serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#F5F1E8">4.2 PLAN</text>
+  <text x="510" y="190" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#2C2C2C">+$6k</text>
+  <text x="510" y="214" font-family="Arial, sans-serif" font-size="13" fill="#5C3A6B">13 WEEKS · 7 HRS / WEEK</text>
+  <g>
+    <rect x="510" y="240" width="18" height="18" fill="none" stroke="#2C2C2C" stroke-width="2"/>
+    <path d="M 513 249 L 518 254 L 526 243" fill="none" stroke="#B85C3C" stroke-width="3"/>
+    <rect x="540" y="244" width="170" height="8" rx="4" fill="#2C2C2C" opacity="0.15"/>
+    <rect x="510" y="276" width="18" height="18" fill="none" stroke="#2C2C2C" stroke-width="2"/>
+    <path d="M 513 285 L 518 290 L 526 279" fill="none" stroke="#B85C3C" stroke-width="3"/>
+    <rect x="540" y="280" width="140" height="8" rx="4" fill="#2C2C2C" opacity="0.15"/>
+    <rect x="510" y="312" width="18" height="18" fill="none" stroke="#2C2C2C" stroke-width="2"/>
+    <rect x="540" y="316" width="160" height="8" rx="4" fill="#2C2C2C" opacity="0.15"/>
+  </g>
+  <rect x="510" y="356" width="120" height="24" rx="2" fill="#E8B923"/>
+  <text x="570" y="373" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#2C2C2C">FRIDAY REVIEW</text>
+
+  <!-- Arrow 2 -->
+  <path d="M 778 255 L 820 255" stroke="#2C2C2C" stroke-width="3"/>
+  <polygon points="820,246 836,255 820,264" fill="#2C2C2C"/>
+
+  <!-- Card 3: landing page -->
+  <rect x="866" y="106" width="270" height="330" fill="#E8B923" opacity="0.4"/>
+  <rect x="850" y="90" width="270" height="330" fill="#FFFFFF" stroke="#2C2C2C" stroke-width="3"/>
+  <rect x="850" y="90" width="270" height="48" fill="#2C2C2C"/>
+  <text x="985" y="121" font-family="Georgia, serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#F5F1E8">4.3 PAGE</text>
+  <text x="870" y="180" font-family="Georgia, serif" font-size="17" fill="#2C2C2C" opacity="0.5">Bookkeeping Made Simple</text>
+  <line x1="868" y1="174" x2="1080" y2="174" stroke="#B85C3C" stroke-width="3"/>
+  <text x="870" y="218" font-family="Georgia, serif" font-size="19" font-weight="bold" fill="#2C2C2C">Your numbers, ready</text>
+  <text x="870" y="242" font-family="Georgia, serif" font-size="19" font-weight="bold" fill="#2C2C2C">before Monday.</text>
+  <rect x="870" y="262" width="210" height="8" rx="4" fill="#2C2C2C" opacity="0.14"/>
+  <rect x="870" y="280" width="180" height="8" rx="4" fill="#2C2C2C" opacity="0.12"/>
+  <rect x="870" y="310" width="120" height="30" fill="#B85C3C"/>
+  <text x="930" y="330" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#FFFFFF">BOOK A CALL</text>
+  <rect x="1000" y="314" width="64" height="22" rx="2" fill="#5C3A6B"/>
+  <text x="1032" y="329" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#FFFFFF">[NEED]</text>
+  <rect x="870" y="362" width="200" height="8" rx="4" fill="#2C2C2C" opacity="0.1"/>
+  <rect x="870" y="380" width="160" height="8" rx="4" fill="#2C2C2C" opacity="0.1"/>
+
+  <!-- Footer label -->
+  <text x="80" y="520" font-family="Georgia, serif" font-size="38" font-weight="bold" fill="#2C2C2C">Find your best clients, then go get them.</text>
+  <text x="80" y="566" font-family="Arial, sans-serif" font-size="16" letter-spacing="2" fill="#5C3A6B">MODULE 4 · GROWTH FOUNDATIONS · 3 FREE LESSONS · CC4.MARKETING</text>
+</svg>
