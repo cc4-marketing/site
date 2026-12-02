@@ -130,4 +130,26 @@ export const extraSchemas: Record<string, object> = {
       a: 'Almost always a missing character-encoding declaration. If the email\'s HTML has no <meta charset="utf-8"> in a <head> tag, some email clients guess the encoding and guess wrong — non-ASCII text renders as garbled symbols even though the underlying text was correct UTF-8 the whole time. Adding that one meta tag fixes it.',
     },
   ]),
+  'module-4-growth-foundations': faqPageSchema([
+    {
+      q: 'What is Module 4 of the CC4.Marketing course?',
+      a: 'Module 4, Growth Foundations, is three free lessons that use Claude Code to do the growth basics for a small business: find your ideal client profile (ICP) in your own client data, turn one revenue goal into a 13-week weekly plan, and fix the homepage those clients land on. It takes about two and a half hours in total.',
+    },
+    {
+      q: 'How does Claude Code find an ideal customer profile?',
+      a: 'It reads your client list and call notes. With the prompt line "Compute everything with code, do not estimate", Claude writes and runs a short script that groups clients by segment and compares fee, hours, rate, churn and referrals. The call notes give the best clients\' exact words, and you make the three owner decisions before icp.md is written.',
+    },
+    {
+      q: 'How do you turn a revenue goal into a weekly plan?',
+      a: 'Work the goal backwards from past leads: average client value gives the number of clients needed, the onboarding cap shows whether that fits the deadline, and the lead log shows which channels actually win clients. Lesson 4.2 turns that into plan.md with a weekly scoreboard of leading numbers and a 15-minute /weekly-review command for Fridays.',
+    },
+    {
+      q: 'Do I need my own data to take Module 4?',
+      a: "No. Every lesson uses Fernhill Bookkeeping, an invented six-person firm, with practice data you download in one click. Once you've run the steps on Fernhill, run them again on your own client list.",
+    },
+    {
+      q: 'Is Module 4 free?',
+      a: "Yes. Lessons, prompts and practice data are free. Each lesson also has an optional done-for-you pack with finished templates and slash commands, and checkout for those isn't open yet.",
+    },
+  ]),
 };

@@ -1,7 +1,7 @@
 ---
 title: "Module 4: Find Your Best Clients, Then Go Get Them"
 slug: module-4-growth-foundations
-excerpt: "Three new free lessons run the growth basics on one bookkeeping firm: find your ICP in client data, turn a revenue goal into a weekly plan, fix the homepage."
+excerpt: "Three free Claude Code lessons for small businesses: find your ICP in client data, turn a revenue goal into a weekly plan, and fix the page clients land on."
 author: tri-vo
 cover: /blog/cover-module-4-growth-foundations.png
 cover_alt: "A client table with one segment row highlighted, an arrow to a 13-week plan card, and an arrow to a landing page with its headline rewritten"
@@ -11,7 +11,7 @@ keywords: [claude code for small business, ideal customer profile, icp, marketin
 
 Most small businesses describe their ideal client from memory: "founders, growing, nice to work with." That's a wish, not a profile. The client list already knows who pays well, who stays, and who sends friends.
 
-Module 4 of the course, Growth Foundations, is out. Three lessons, free like the rest, about two and a half hours in total. It covers the work that comes before any campaign: who to chase, how many of them you need, and whether your page is ready when they arrive.
+Module 4 of the free Claude Code for marketing course, Growth Foundations, is out. Three lessons, free like the rest, about two and a half hours in total. It covers the work that comes before any campaign: who to chase, how many of them you need, and whether your page is ready when they arrive.
 
 This post walks through all three with the real outputs, so you can see what you get before you start.
 
@@ -127,6 +127,28 @@ That's the habit I want the module to teach. Claude does the counting and the dr
 Each lesson follows the same four stages, shown in a rail that stays on screen as you read: Brief, Run, Artifact, Ship. There's a case file with the numbers, copyable prompts, previews of the real output, a file tree of what you'll have at the end, and a checklist before you call it done. Practice data downloads with one click. Lessons, prompts, and data are all free.
 
 For each Module 4 lesson there's also an optional done-for-you pack with the finished templates and tested slash commands. Checkout isn't open yet. The lesson page takes your email if you want to know when it is.
+
+## Questions people ask about Module 4
+
+### What is Module 4 of the CC4.Marketing course?
+
+Module 4, Growth Foundations, is three free lessons that use Claude Code to do the growth basics for a small business: find your ideal client profile (ICP) in your own client data, turn one revenue goal into a 13-week weekly plan, and fix the homepage those clients land on. It takes about two and a half hours in total.
+
+### How does Claude Code find an ideal customer profile?
+
+It reads your client list and call notes. With the prompt line "Compute everything with code, do not estimate", Claude writes and runs a short script that groups clients by segment and compares fee, hours, rate, churn and referrals. The call notes give the best clients' exact words, and you make the three owner decisions before `icp.md` is written.
+
+### How do you turn a revenue goal into a weekly plan?
+
+Work the goal backwards from past leads: average client value gives the number of clients needed, the onboarding cap shows whether that fits the deadline, and the lead log shows which channels actually win clients. Lesson 4.2 turns that into `plan.md` with a weekly scoreboard of leading numbers and a 15-minute `/weekly-review` command for Fridays.
+
+### Do I need my own data to take Module 4?
+
+No. Every lesson uses Fernhill Bookkeeping, an invented six-person firm, with practice data you download in one click. Once you've run the steps on Fernhill, run them again on your own client list.
+
+### Is Module 4 free?
+
+Yes. Lessons, prompts and practice data are free. Each lesson also has an optional done-for-you pack with finished templates and slash commands, and checkout for those isn't open yet.
 
 ## Try it on your own list
 

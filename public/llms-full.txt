@@ -23,6 +23,7 @@ The CC4.Marketing blog publishes practical guides on AI-powered marketing with C
 - [I Turned a Markdown File into a Real Book in 4 Minutes](https://cc4.marketing/blog/book-publisher-markdown-to-real-book/) (Book Publisher is a free MIT agent skill that turns one Markdown file into a designed PDF and EPUB. The launch, a real timed run, and the full guide)
 - [Offline Notes: Keep the Reason You Saved It](https://cc4.marketing/blog/offline-notes-keep-the-reason/) (A free Chrome extension for saving articles, highlighting passages, and writing why they matter. Offline, no account, Markdown out. The v1.4.1 tester is open)
 - [GitHub Pull Requests for Marketers: A 10-Minute Guide](https://cc4.marketing/blog/github-pull-requests-for-marketers/) (Your AI wrote the change. Now it sits on a branch nobody sees. The 4-step pull request workflow for marketers, with copy-paste replies for every review)
+- [Module 4: Find Your Best Clients, Then Go Get Them](https://cc4.marketing/blog/module-4-growth-foundations/) (Three free Claude Code lessons for small businesses: find your ICP in client data, turn a revenue goal into a weekly plan, and fix the page clients land on)
 
 ## Module 0: Getting Started (4 lessons, ~30 minutes)
 
