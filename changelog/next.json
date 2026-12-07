@@ -1,0 +1,58 @@
+{
+  "version": "0.9.0",
+  "bump": "minor",
+  "type": "added",
+  "modules": [
+    "blog",
+    "library",
+    "site"
+  ],
+  "range": {
+    "base": {
+      "kind": "tag",
+      "ref": "changelog/v0.8.0"
+    },
+    "head": "bdb50482d22c96fb61a90ef64e8e17cb2fb07091"
+  },
+  "commits": [
+    {
+      "sha": "13cd31f",
+      "type": "feat",
+      "subject": "feat(blog): Module 4 launch post SEO, FAQ schema, llms-full entry",
+      "body": ""
+    },
+    {
+      "sha": "9bdc9e5",
+      "type": "docs",
+      "subject": "docs(blog): expand Module 4 launch post with illustrations and output mockups",
+      "body": ""
+    },
+    {
+      "sha": "6f80866",
+      "type": "docs",
+      "subject": "docs(blog): draft Module 4 launch post and newsletter",
+      "body": ""
+    },
+    {
+      "sha": "c0b614f",
+      "type": "feat",
+      "subject": "feat(library): one-file .skill downloads for Naming and Brand Voice",
+      "body": ""
+    },
+    {
+      "sha": "ad6ed00",
+      "type": "feat",
+      "subject": "feat(library): add Naming and Brand Voice skills from the cc4-marketing repos",
+      "body": ""
+    }
+  ],
+  "title": "Module 4 launch post and new Naming and Brand Voice skills",
+  "bullets": [
+    "Added a blog post announcing Module 4, with illustrations and mockups of the output you can expect. It now has FAQ markup for search results and an entry in the llms-full file.",
+    "Added two new skills to the library: Naming and Brand Voice.",
+    "Both new skills can be downloaded as a single .skill file."
+  ],
+  "summary": "Added a blog post announcing Module 4, with illustrations and mockups of the output you can expect. It now has FAQ markup for search results and an entry in the llms-full file. Added two new skills to the library: Naming and Brand Voice. Both new skills can be downloaded as a single .skill file.",
+  "slug": "module-4-launch-post-and-new-naming-and-brand-voic",
+  "machine_summary": "13cd31f feat(blog): Module 4 launch post SEO, FAQ schema, llms-full entry; 9bdc9e5 docs(blog): expand Module 4 launch post with illustrations and output mockups; 6f80866 docs(blog): draft Module 4 launch post and newsletter; c0b614f feat(library): one-file .skill downloads for Naming and Brand Voice; ad6ed00 feat(library): add Naming and Brand Voice skills from the cc4-marketing repos"
+}
